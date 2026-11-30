@@ -406,7 +406,7 @@ label.error,
                 <textarea name="key_learning_outcomes"
                         class="form-control"
                         rows="4"
-                        placeholder="Enter each outcome in a new line">{{ old('key_learning_outcomes', $keyLearningOutcomes) }}</textarea>
+                        placeholder="Enter each outcome in a new line" maxlength="300">{{ old('key_learning_outcomes', $keyLearningOutcomes) }}</textarea>
                 </div>
                 <div class="form-group col-md-12">
                     <label>Learning Program Image</label>
@@ -425,9 +425,9 @@ label.error,
                     $imagePath = public_path('assets/images/learning_program_images/' . $imageName);
                 @endphp
 
-                @if(!empty($imageName) && file_exists($imagePath))
+                @if(!empty($imageName))
                     <div class="mt-3" id="existing_learning_image">
-                        <img src="{{ asset('assets/images/learning_program_images/' . $imageName) }}"
+                        <img src="{{ public_asset('assets/images/learning_program_images/' . $imageName) }}"
                             alt="{{ $program->name }}"
                             loading="lazy"
                             style="width:150px;height:120px;object-fit:cover;">
@@ -619,7 +619,6 @@ $('#learning_program_images').on('change', function () {
     reader.onload = function (e) {
 
         $('#learning_images_preview').html(`
-            <p>New Image Preview:</p>
             <img src="${e.target.result}"
                  style="width:150px;height:120px;object-fit:cover;">
         `);

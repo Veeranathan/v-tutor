@@ -406,7 +406,7 @@ $programTypes = [
       </div>
 
       <div class="assessment-actions">
-        <a href="#assessment"
+        <a href="{{ route('program.assessment') }}" target="_blank" rel="noopener noreferrer" 
            class="btn btn-add-cart cta-btn cta-btn-lg assessment-btn"
            data-type="me">
           Find Your Child's Learning Path
@@ -419,10 +419,6 @@ $programTypes = [
 </section>
 </div>
 
-<section class="assesment-section" id="assessment">
-  @include('include.learning_program_section')
-  @include('include.learning_program_modal_only')
-</section>
 @endsection
 
 @section('footer')
@@ -538,12 +534,6 @@ $programTypes = [
     overflow: hidden;
 }
 
-/* Image cover fix */
-
-
-
-
-/* Card content */
 .program-grid:not(.list-view) .pcard-body {
     display: flex;
     flex-direction: column;
@@ -552,7 +542,6 @@ $programTypes = [
     padding: 12px;
 }
 
-/* Remove unnecessary fixed gaps */
 .program-grid:not(.list-view) .pcard-title {
     min-height: 0;
     font-size: 15px;
@@ -567,13 +556,11 @@ $programTypes = [
     margin-bottom: 10px;
 }
 
-/* Outcomes */
 .program-grid:not(.list-view) .pcard-outcomes {
     margin-bottom: 10px;
     padding: 9px;
 }
 
-/* Tags */
 .program-grid:not(.list-view) .pcard-tags {
     margin-top: auto;
     margin-bottom: 10px;

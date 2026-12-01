@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Student\BookClass;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Subject;
 use App\Models\SubjectTopics;
 use App\Models\AdminDisableBookings;
@@ -43,6 +43,7 @@ use Carbon\CarbonTimeZone;
 use App\Mail\LearningProgramBookingMail;
 use App\Mail\LearningProgramSupportBookingMail;
 use App\Mail\LearningProgramTutorBookingMail;
+use App\Mail\TutorClassBookingMail;
 use Illuminate\Support\Facades\Mail;
 
 class BookClassController extends Controller
@@ -1305,6 +1306,16 @@ class BookClassController extends Controller
         $com = Commissions::first();
         $tutorInfoDetails = User::find($request->tutor_id);
 
+        $studentId = Auth::id();
+        $tutor_id = $request->tutor_id;
+
+        $hasUsedTrial = StudentClassBooking::where('student_id', $studentId)
+            ->where('tutor_id', $tutor_id)
+            ->where('is_free_trial', '1')
+            ->whereNotIn('booking_status', ['C'])
+            ->exists();
+
+          $isFreeTrial = !$hasUsedTrial;
         // --------------------------
         // 9️⃣ Prepare booking data
         // --------------------------
@@ -1326,7 +1337,8 @@ class BookClassController extends Controller
             'timezone_id' => $userTimezone,
             'booking_status' => 'IC',
             'payment_method' => 'O',
-            'booking_amount' => ($currentDiff * ($getTutorShipPlan->hourly_rate / 60)),
+            'is_free_trial' => $isFreeTrial ? 1 : 0,
+            'booking_amount' => $isFreeTrial ? 0 : ($currentDiff * ($getTutorShipPlan->hourly_rate / 60)),
             'stripe_charge' => (config('sessionsettings.GST') * ($currentDiff * ($getTutorShipPlan->hourly_rate / 60))),
         ];
 
@@ -1336,7 +1348,7 @@ class BookClassController extends Controller
             $createB['admin_commission'] = ($createB['booking_amount'] * ($tutorInfoDetails->commission_percentage) / 100);
         }
 
-        if ($createB['booking_amount'] <= 0) {
+        if ($createB['booking_amount'] <= 0 && !$isFreeTrial) {
             session()->flash("error", "Booking amount cannot be 0!");
             return redirect()->back();
         }
@@ -1370,6 +1382,58 @@ class BookClassController extends Controller
         // --------------------------
         // 12️⃣ Insert into payment table
         // --------------------------
+        if ($isFreeTrial) {
+            $bookingInfo->update([
+                'booking_status' => 'B',
+                'booking_amount' => 0,
+                'stripe_charge' => 0,
+                'net_total' => 0,
+            ]);
+            $bookingInfo = StudentClassBooking::with([
+                'getTutor',
+                'getStudent',
+                'getStudentGrade',
+                'getSubject',
+                'getPaymentsInfo'
+            ])->findOrFail($bookingInfo->id);
+
+        $bookingInfo->from_time_user = Carbon::parse($bookingInfo->from_time, 'UTC')
+            ->setTimezone($userTimezone)->format('H:i:s');
+
+        $bookingInfo->to_time_user = Carbon::parse($bookingInfo->to_time, 'UTC')
+            ->setTimezone($userTimezone)->format('H:i:s');
+
+        $bookingInfo->created_at_user = Carbon::parse($bookingInfo->created_at, 'UTC')
+            ->setTimezone($userTimezone)->format('Y-m-d H:i:s');
+
+        $bookingInfo->booking_date = Carbon::parse($bookingInfo->booking_date, 'UTC')
+            ->setTimezone($userTimezone)->format('Y-m-d');
+
+            if ($bookingInfo->getStudent && $bookingInfo->getStudent->email) {
+
+                $studentData = [
+                    'bookingDataInformation' => $bookingInfo,
+                    'mail_send_to' => 'S',
+                ];
+
+                Mail::send(new StudentClassBookingMail($studentData));
+            }
+            if ($bookingInfo->getTutor && $bookingInfo->getTutor->email) {
+
+                $tutorData = [
+                    'bookingDataInformation' => $bookingInfo,
+                    'mail_send_to' => 'T',
+                ];
+
+                Mail::send(new TutorClassBookingMail($tutorData));
+            }
+
+            return redirect()->route('student.my.classes')
+                ->with(
+                    'success',
+                    'Your free trial has been booked successfully!'
+                );
+        }
         $this->insertBookingToPaymentTable($bookingInfo->id);
 
         session()->flash("success", "Booking order " . $bookingInfo->booking_no . " received. Complete booking within the next 15 minutes to confirm");

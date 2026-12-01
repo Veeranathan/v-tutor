@@ -2193,12 +2193,19 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
             <div class="vt-actions">
                 {!! $btn($message, 'Message Tutor', 'primary', 'chat') !!}
 
-                @if(Auth::check())
+            @if($isTrialBooked)
                 <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
                     class="vt-btn primary">
                     <i class="fa fa-calendar"></i>
-                    <span>Book a Trial Session</span>
+                    <span>Book a Session</span>
                 </a>
+            @else
+                @auth
+                    <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
+                        class="vt-btn primary">
+                        <i class="fa fa-calendar"></i>
+                        <span>Book a Trial Session</span>
+                    </a>
                 @else
                 <button type="button"
                     class="vt-btn primary"
@@ -2207,8 +2214,9 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
                     <i class="fa fa-calendar"></i>
                     <span>Book a Trial Session</span>
                 </button>
-                @endif
-
+             @endauth
+        @endif
+        
                 @if(!empty($tutorVideo))
                 <button type="button"
                     class="vt-btn ghost js-watch-intro"

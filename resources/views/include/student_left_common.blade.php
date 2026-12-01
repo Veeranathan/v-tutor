@@ -91,9 +91,7 @@
 
                             {{-- Sessions --}}
                             <li class="{{ request()->segment(1)=='my-class' ? 'active' : '' }}">
-                                <a href="{{ $isProfileComplete ? route('student.my.classes') : 'javascript:void(0)' }}"
-                                   class="{{ !$isProfileComplete ? 'disabled-link' : '' }}"
-                                   title="{{ !$isProfileComplete ? 'Please complete your profile to view sessions' : '' }}">
+                                <a href="{{ route('student.my.classes') }}">
                                     <span>
                                         <img src="{{ public_asset('assets/images/ac3.png') }}" class="hovern">
                                         <img src="{{ public_asset('assets/images/ac3-h.png') }}" class="hovera">

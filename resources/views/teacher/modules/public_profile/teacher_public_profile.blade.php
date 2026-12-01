@@ -2813,7 +2813,7 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
 
                 },
 
-                error: function(xhr) {
+               error: function(xhr) {
 
                     var response = xhr.responseJSON;
                     var errorHtml = '';
@@ -2827,6 +2827,10 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
                     } else if (response && response.message) {
 
                         errorHtml = response.message;
+
+                    } else if (xhr.status === 302 || xhr.status === 200) {
+
+                        errorHtml = 'This email is already registered. Please login to book a session.';
 
                     } else {
 

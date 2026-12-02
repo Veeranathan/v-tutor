@@ -279,6 +279,8 @@ $programTypes = [
             ->flatMap(fn($program) => $program->keyLearningPrograms->pluck('name'))
             ->filter()
             ->unique()
+            ->take(3)
+            ->map(fn($outcome) => \Illuminate\Support\Str::limit($outcome, 55, '...'))
             ->values()
             ->all();
             $programType = $first->program_type ?? '';

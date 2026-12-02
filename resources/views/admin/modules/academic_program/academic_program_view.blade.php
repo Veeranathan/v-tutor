@@ -406,7 +406,7 @@ label.error,
                 <textarea name="key_learning_outcomes"
                         class="form-control"
                         rows="4"
-                        placeholder="Enter each outcome in a new line" maxlength="300">{{ old('key_learning_outcomes', $keyLearningOutcomes) }}</textarea>
+                        placeholder="Enter each outcome in a new line" maxlength="150">{{ old('key_learning_outcomes', $keyLearningOutcomes) }}</textarea>
                 </div>
                 <div class="form-group col-md-12">
                     <label>Learning Program Image</label>

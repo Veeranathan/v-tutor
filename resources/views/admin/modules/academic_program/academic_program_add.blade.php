@@ -373,7 +373,7 @@ label.error,
                                     id="key_learning_outcomes"
                                     class="form-control"
                                     rows="4"
-                                    maxlength="300"
+                                    maxlength="150"
                                     placeholder="Enter each outcome in a new line" ></textarea>
                               </div>
                          </div>

@@ -164,7 +164,7 @@ class MyProfileController extends Controller
             "state" => $request->state,
             "dob" => $request->dob,
             "gender" => $request->gender,
-            
+            "phone"=>$request->ph,
             "private_or_home" => $request->private_or_home,
             "parent_f_name" => $request->parent_f_name,
             "parent_l_name" => $request->parent_l_name,

@@ -1431,7 +1431,7 @@ class BookClassController extends Controller
             return redirect()->route('student.my.classes')
                 ->with(
                     'success',
-                    'Your free trial has been booked successfully!'
+                    'Your free trial has been booked successfully. Booking confirmation has been sent to your email.'
                 );
         }
         $this->insertBookingToPaymentTable($bookingInfo->id);

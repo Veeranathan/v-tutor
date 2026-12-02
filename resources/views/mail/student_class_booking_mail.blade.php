@@ -26,28 +26,46 @@
                </p>
             </div>
                <p style="font-family:Arial; font-size:14px; font-weight:500; color:#000;margin: 15px 0px 15px;">
-                  Your session <b>{{@$data['bookingDataInformation']['booking_no']}}</b> is booked with  @if(@$data['mail_send_to'] == 'T') {{@$data['bookingDataInformation']['getStudent']['f_name']}}  {{@$data['bookingDataInformation']['getStudent']['l_name']}} @else Tutor  {{@$data['bookingDataInformation']['getTutor']['f_name']}} {{@$data['bookingDataInformation']['getTutor']['l_name']}}  @endif for <b>{{date('d-m-Y',strtotime(@$data['bookingDataInformation']['booking_date']))}}</b> between <b>{{date('h:i a' ,strtotime(@$data['bookingDataInformation']['from_time_user']))}} - {{date('h:i a' ,strtotime(@$data['bookingDataInformation']['to_time_user']))}}</b>
+                  @if(@$data['bookingDataInformation']['is_free_trial'] == 1)Your free trial session @else
+                  Your session @endif <b>{{@$data['bookingDataInformation']['booking_no']}}</b> is booked with  
+                  @if(@$data['mail_send_to'] == 'T') {{@$data['bookingDataInformation']['getStudent']['f_name']}}  
+                    @if( !empty($data['bookingDataInformation']['getStudent']['l_name']) &&
+                     strtolower(trim($data['bookingDataInformation']['getStudent']['l_name'])) != 'n/a')
+                  {{@$data['bookingDataInformation']['getStudent']['l_name']}} @endif
+                  @else 
+                  Tutor  {{@$data['bookingDataInformation']['getTutor']['f_name']}} {{@$data['bookingDataInformation']['getTutor']['l_name']}}  @endif for <b>{{date('d-m-Y',strtotime(@$data['bookingDataInformation']['booking_date']))}}</b> between <b>{{date('h:i a' ,strtotime(@$data['bookingDataInformation']['from_time_user']))}} - {{date('h:i a' ,strtotime(@$data['bookingDataInformation']['to_time_user']))}}</b>
                </p>
                <p>
                   <strong>Order Placed</strong>: {{date('d-m-Y',strtotime(@$data['bookingDataInformation']['created_at_user']))}} at {{date('h:i:s a',strtotime(@$data['bookingDataInformation']['created_at_user']))}}
                </p>
+               @if(@$data['bookingDataInformation']['is_free_trial'] != 1)      
                <p>
-                  <strong>Order by</strong>: {{@$data['bookingDataInformation']['getStudent']['parent_f_name']}} {{@$data['bookingDataInformation']['getStudent']['parent_l_name']}}
-               </p>
+            <strong>Order by</strong>: {{@$data['bookingDataInformation']['getStudent']['parent_f_name']}} {{@$data['bookingDataInformation']['getStudent']['parent_l_name']}}
+            </p>
+               @endif
+            @if(@$data['bookingDataInformation']['is_free_trial'] == 1)
+               <strong>Booked for</strong>: {{ @$data['bookingDataInformation']['getStudent']['f_name'] }}
+               {{ strtoupper(trim(@$data['bookingDataInformation']['getStudent']['l_name'] ?? '')) == 'N/A' ? '' : @$data['bookingDataInformation']['getStudent']['l_name'] }}
+            @else
                <p>
                   <strong>Booked for</strong>: {{@$data['bookingDataInformation']['getStudent']['f_name']}} {{@$data['bookingDataInformation']['getStudent']['l_name']}}
                </p>
+               @endif
                @if(@$data['mail_send_to'] == 'S')
                <p>
                   <strong>Tutor Name</strong>:  {{@$data['bookingDataInformation']['getTutor']['f_name']}} {{@$data['bookingDataInformation']['getTutor']['l_name']}}
                </p>
                @else
                <p>
-                  <strong>Student Name</strong>: {{@$data['bookingDataInformation']['getStudent']['f_name']}} {{@$data['bookingDataInformation']['getStudent']['l_name']}}
+                  <strong>Student Name</strong>: {{@$data['bookingDataInformation']['getStudent']['f_name']}} 
+                    @if( !empty($data['bookingDataInformation']['getStudent']['l_name']) &&
+                        strtolower(trim($data['bookingDataInformation']['getStudent']['l_name'])) != 'n/a'
+                     )
+                  {{@$data['bookingDataInformation']['getStudent']['l_name']}} @endif
                </p>
                @endif
 
-               @if(@$data['mail_send_to'] == 'S')
+               @if(@$data['mail_send_to'] == 'S' && @$data['bookingDataInformation']['booking_amount'] > 0)
                   <p>
                      @php
                      $paidVia = json_decode(@$data['bookingDataInformation']['getPaymentsInfo']['response']);
@@ -157,7 +175,11 @@
                      </td>
                      @if(@$data['mail_send_to'] == 'T')
                      <td style="padding:4px 4px; color:#323232; font-family:Arial, Helvetica, sans-serif; font-size:13px; text-align:center; border-bottom:1px solid #ddd;"  >
-                        <p>{{@$data['bookingDataInformation']['getStudent']['f_name']}}  {{@$data['bookingDataInformation']['getStudent']['l_name']}}</p>
+                        <p>{{@$data['bookingDataInformation']['getStudent']['f_name']}}  
+                        @if(!empty($data['bookingDataInformation']['getStudent']['l_name']) &&
+                        strtolower(trim($data['bookingDataInformation']['getStudent']['l_name'])) != 'n/a')   
+                        {{@$data['bookingDataInformation']['getStudent']['l_name']}} @endif
+                         </p>
                      </td>
                      @else
                      <td style="padding:4px 4px; color:#323232; font-family:Arial, Helvetica, sans-serif; font-size:13px; text-align:center; border-bottom:1px solid #ddd;"  >

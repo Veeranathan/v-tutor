@@ -627,7 +627,7 @@
                                                     <div class="form_box_area">
 
                                                         <label for="suburb_input">Suburb*</label>
-                                                        <input type="text"  id="city" name ="city" class="form-control" {{ (isset($bookingDataInformation) && $bookingDataInformation) ? 'readOnly' : '' }}
+                                                        <input type="text"  id="city" name ="city" class="form-control"     {{ !empty(Auth::user()->city) ? 'readonly' : '' }}
                                                             placeholder="Type to search for a suburb" autocomplete="off"
                                                             value="{{ @Auth::user()->city }}">
                                                         <input type="hidden" name="suburb_select" id="suburb_select_hidden">
@@ -640,7 +640,7 @@
                                                     <div class="form_box_area">
                                                         <label for="street">Street* </label>
                                                         {{-- <--- NEW: Street field --}}
-                                                        <input type="text"  placeholder="e.g., Main Street" name="street" {{ (isset($bookingDataInformation) && $bookingDataInformation) ? 'readOnly' : '' }}
+                                                        <input type="text"  placeholder="e.g., Main Street" name="street"    {{ !empty(Auth::user()->street) ? 'readonly' : '' }}
                                                             id="street" value="{{ @Auth::user()->street }}">
                                                         <div class="error_street"></div>
                                                     </div>
@@ -648,7 +648,7 @@
                                                 <div class="col-md-4 col-sm-6">
                                                     <div class="form_box_area">
                                                         <label for="zip">Postcode*</label>
-                                                        <input type="text"  minlength="4" maxlength="4" pattern="\d{4}" {{ (isset($bookingDataInformation) && $bookingDataInformation) ? 'readOnly' : '' }}
+                                                        <input type="text"  minlength="4" maxlength="4" pattern="\d{4}"     {{ !empty(Auth::user()->zip) ? 'readonly' : '' }}
                                                             placeholder="1234" name="zip" id="zip"
                                                             value="{{ @Auth::user()->zip }}">
                                                         <div class="error_zip"></div>

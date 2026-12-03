@@ -513,6 +513,9 @@ $programTypes = [
 label.fs-check:has(input[data-filter="year"][value="15"]) {
     display: none;
 }
+button.year-pill[data-value="15"] {
+    display: none !important;
+}
 @media (max-width: 991.98px) {
     .lp-hero {
         background-size: 65% 100%;

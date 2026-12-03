@@ -1309,14 +1309,18 @@ class BookClassController extends Controller
         $studentId = Auth::id();
         $tutor_id = $request->tutor_id;
 
+        $tutorOffersFreeTrial = User::where('id', $tutor_id)
+            ->where('free_trial', '1')
+            ->exists();
         $hasUsedTrial = StudentClassBooking::where('student_id', $studentId)
             ->where('tutor_id', $tutor_id)
             ->where('is_free_trial', '1')
             ->whereNotIn('booking_status', ['C'])
             ->exists();
 
-          $isFreeTrial = !$hasUsedTrial;
-        // --------------------------
+$isFreeTrial = $tutorOffersFreeTrial && !$hasUsedTrial;
+
+            // --------------------------
         // 9️⃣ Prepare booking data
         // --------------------------
         $createB = [

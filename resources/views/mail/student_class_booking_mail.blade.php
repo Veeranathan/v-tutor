@@ -107,7 +107,7 @@
                   <strong>Session Link</strong>: <a href="{{@$data['bookingDataInformation']['start_url']}}">{{@$data['bookingDataInformation']['start_url']}}</a>
                </p> --}}
                <p>
-                  <strong>Session Link</strong>: <a href="{{ route('tutor.class.session.link',['userid' => Auth()->user()->unique_id, 'id' => @$data['bookingDataInformation']['id']]) }}" style="color:#B80F0A;">{{ route('tutor.class.session.link',['userid' => Auth()->user()->unique_id, 'id' => @$data['bookingDataInformation']['booking_no']]) }}</a>
+                  <strong>Session Link</strong>: <a href="{{ route('tutor.class.session.link',['userid' => Auth()->user()->unique_id, 'id' => @$data['bookingDataInformation']['booking_no']]) }}" style="color:#B80F0A;">{{ route('tutor.class.session.link',['userid' => Auth()->user()->unique_id, 'id' => @$data['bookingDataInformation']['booking_no']]) }}</a>
                </p>
                {{-- <p>
                   <strong>Session Link</strong>: <a href="{{ route('tutor.class.session.link',['userid' => Auth()->user()->unique_id, 'id' => @$data['bookingDataInformation']['id']]) }}" style="color:#B80F0A;">{{ route('tutor.class.session.link',['userid' => Auth()->user()->unique_id, 'id' => @$data['bookingDataInformation']['id']]) }}</a>

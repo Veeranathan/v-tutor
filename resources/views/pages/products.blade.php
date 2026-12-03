@@ -202,11 +202,6 @@ $programTypes = [
                   <option value="NESA Curriculum">NESA Curriculum</option>
                   <option value="VCAA curriculum">VCAA curriculum</option>
                   <option value="QCAA Curriculum">QCAA Curriculum</option>
-                  <option value="SACE Curriculum">SACE Curriculum</option>
-                  <option value="WACE Curriculum">WACE Curriculum</option>
-                  <option value="BSSS Curriculum">BSSS Curriculum</option>
-                  <option value="TASC Curriculum">TASC Curriculum</option>
-                  <option value="NTBS Curriculum">NTBS Curriculum</option>
                 </select>
 
                 <label class="fs-select-label" for="state">State</label>
@@ -515,7 +510,9 @@ $programTypes = [
     max-width: 430px;
     margin: 0;
 }
-
+label.fs-check:has(input[data-filter="year"][value="15"]) {
+    display: none;
+}
 @media (max-width: 991.98px) {
     .lp-hero {
         background-size: 65% 100%;

@@ -2193,30 +2193,35 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
             <div class="vt-actions">
                 {!! $btn($message, 'Message Tutor', 'primary', 'chat') !!}
 
-            @if($isTrialBooked)
-                <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
-                    class="vt-btn primary">
-                    <i class="fa fa-calendar"></i>
-                    <span>Book a Session</span>
-                </a>
-            @else
                 @auth
+                @if($userDetails->free_trial == '1' && !$isTrialBooked)
                     <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
                         class="vt-btn primary">
                         <i class="fa fa-calendar"></i>
                         <span>Book a Trial Session</span>
                     </a>
                 @else
-                <button type="button"
-                    class="vt-btn primary"
-                    data-toggle="modal"
-                    data-target="#guestRegisterModal">
-                    <i class="fa fa-calendar"></i>
-                    <span>Book a Trial Session</span>
-                </button>
-             @endauth
-        @endif
-        
+                    <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
+                        class="vt-btn primary">
+                        <i class="fa fa-calendar"></i>
+                        <span>Book a Session</span>
+                    </a>
+                @endif
+            @else
+                @if($userDetails->free_trial == '1')
+                    <button type="button" class="vt-btn primary"
+                        data-toggle="modal" data-target="#guestRegisterModal">
+                        <i class="fa fa-calendar"></i>
+                        <span>Book a Trial Session</span>
+                    </button>
+                @else
+                    <button type="button" class="vt-btn primary" disabled
+                        style="opacity: 0.5; cursor: not-allowed;">
+                        <i class="fa fa-calendar"></i>
+                        <span>Book a Trial Session</span>
+                    </button>
+                @endif
+            @endauth
                 @if(!empty($tutorVideo))
                 <button type="button"
                     class="vt-btn ghost js-watch-intro"
@@ -2531,21 +2536,35 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
                 <h2>Ready to get started?</h2>
                 <p>Book a trial session with {{ @$userDetails->f_name }} and see how personalised support can make a difference.</p>
             </div>
-             @if(Auth::check())
-                <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
-                    class="vt-btn primary">
-                    <i class="fa fa-calendar"></i>
-                    <span>Book a Trial Session</span>
-                </a>
+                @auth
+                @if($userDetails->free_trial == '1' && !$isTrialBooked)
+                    <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
+                        class="vt-btn primary">
+                        <i class="fa fa-calendar"></i>
+                        <span>Book a Trial Session</span>
+                    </a>
                 @else
-                <button type="button"
-                    class="vt-btn primary"
-                    data-toggle="modal"
-                    data-target="#guestRegisterModal">
-                    <i class="fa fa-calendar"></i>
-                    <span>Book a Trial Session</span>
-                </button>
+                    <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
+                        class="vt-btn primary">
+                        <i class="fa fa-calendar"></i>
+                        <span>Book a Session</span>
+                    </a>
                 @endif
+            @else
+                @if($userDetails->free_trial == '1')
+                    <button type="button" class="vt-btn primary"
+                        data-toggle="modal" data-target="#guestRegisterModal">
+                        <i class="fa fa-calendar"></i>
+                        <span>Book a Trial Session</span>
+                    </button>
+                @else
+                    <button type="button" class="vt-btn primary" disabled
+                        style="opacity: 0.5; cursor: not-allowed;">
+                        <i class="fa fa-calendar"></i>
+                        <span>Book a Trial Session</span>
+                    </button>
+                @endif
+            @endauth     
         </div>
 
     </div>

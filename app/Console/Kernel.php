@@ -24,12 +24,12 @@ class Kernel extends ConsoleKernel
         $schedule->command('recordings:process')->hourly()->withoutOverlapping();
 
         $schedule->command('queue:work --stop-when-empty --tries=3 --timeout=120')
-            ->everyThirtyMinutes()
-            ->withoutOverlapping();
+                ->hourly()
+                ->withoutOverlapping();
 
         $schedule->command('tutor:fetch-replies')
-            ->everyThirtyMinutes()
-            ->withoutOverlapping();
+                ->hourly()
+                ->withoutOverlapping();
     }
 
     /**

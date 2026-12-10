@@ -22,6 +22,14 @@ class Kernel extends ConsoleKernel
         $schedule->command('availability:refresh')->dailyAt('01:00')->withoutOverlapping(); // or any preferred time
         $schedule->command('push:send')->everyFifteenMinutes()->withoutOverlapping();
         $schedule->command('recordings:process')->hourly()->withoutOverlapping();
+
+        $schedule->command('queue:work --stop-when-empty --tries=3 --timeout=120')
+            ->everyThirtyMinutes()
+            ->withoutOverlapping();
+
+        $schedule->command('tutor:fetch-replies')
+            ->everyThirtyMinutes()
+            ->withoutOverlapping();
     }
 
     /**

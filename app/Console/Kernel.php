@@ -23,13 +23,13 @@ class Kernel extends ConsoleKernel
         $schedule->command('push:send')->everyFifteenMinutes()->withoutOverlapping();
         $schedule->command('recordings:process')->hourly()->withoutOverlapping();
 
-        $schedule->command('queue:work --stop-when-empty --tries=3 --timeout=120')
-                ->hourly()
-                ->withoutOverlapping();
+        $schedule->command('queue:work database --stop-when-empty --tries=3 --timeout=60 --memory=128 --max-jobs=10 --max-time=3600')
+            ->hourly()
+            ->withoutOverlapping();
 
         $schedule->command('tutor:fetch-replies')
-                ->hourly()
-                ->withoutOverlapping();
+            ->hourly()
+            ->withoutOverlapping();
     }
 
     /**

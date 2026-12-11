@@ -20,10 +20,10 @@ class FetchTutorEmailReplies extends Command
         $password =   env('IMAP_PASSWORD');
 
 
-        $host = env('IMAP_HOST', 'gsydm1037.siteground.biz');
-        $port = env('IMAP_PORT', 993);
-        $encryption = env('IMAP_ENCRYPTION', 'ssl');
-        $mailbox = env('IMAP_MAILBOX', 'INBOX');
+        $host = env('IMAP_HOST');
+        $port = env('IMAP_PORT');
+        $encryption = env('IMAP_ENCRYPTION');
+        $mailbox = env('IMAP_MAILBOX');
 
         $inbox = @imap_open(
             '{' . $host . ':' . $port . '/imap/' . $encryption . '}' . $mailbox,
@@ -52,6 +52,8 @@ class FetchTutorEmailReplies extends Command
 
             sort($emails);
 
+            $emails = array_slice($emails, 0, 10);
+
             foreach ($emails as $emailNumber) {
 
                 try {
@@ -64,6 +66,28 @@ class FetchTutorEmailReplies extends Command
                     if (!$header) {
                         continue;
                     }
+            $maxSize = 5 * 1024 * 1024;
+
+            $overview = imap_fetch_overview(
+                $inbox,
+                $emailNumber,
+                0
+            );
+
+            $emailSize = $overview[0]->size ?? 0;
+
+            if ($emailSize > $maxSize) {
+
+                imap_setflag_full(
+                    $inbox,
+                    (string) $emailNumber,
+                    '\\Seen'
+                );
+
+                $this->warn('Email rejected: Maximum 5 MB allowed.');
+
+                    continue;
+                }
 
                     $subject = imap_utf8(
                         $header->subject ?? ''
@@ -151,12 +175,24 @@ class FetchTutorEmailReplies extends Command
                         continue;
                     }
 
-                    $body = trim(
-                        $this->getEmailBody(
-                            $inbox,
-                            $emailNumber
-                        )
+                    $structure = imap_fetchstructure(
+                        $inbox,
+                        $emailNumber
                     );
+                    if ($this->hasAttachments($structure)) {
+
+                        imap_setflag_full(
+                            $inbox,
+                            (string) $emailNumber,
+                            '\\Seen'
+                        );
+
+                        $this->warn(
+                            'Attachment detected. Email rejected: ' . $referenceId
+                        );
+
+                        continue;
+                    }
 
                     if (empty($body)) {
 
@@ -244,7 +280,7 @@ class FetchTutorEmailReplies extends Command
         }
 
         return self::SUCCESS;
-    }
+        }
 
     private function getEmailBody($inbox, $emailNumber)
     {
@@ -367,4 +403,69 @@ class FetchTutorEmailReplies extends Command
                 return $body;
         }
     }
+        private function hasAttachments($structure)
+            {
+                if (!$structure) {
+                    return false;
+                }
+
+                if (
+                    !empty($structure->disposition) &&
+                    strtoupper($structure->disposition) === 'ATTACHMENT'
+                ) {
+                    return true;
+                }
+
+                $parameters = [];
+
+                if (!empty($structure->parameters)) {
+                    $parameters = array_merge(
+                        $parameters,
+                        $structure->parameters
+                    );
+                }
+
+                if (!empty($structure->dparameters)) {
+                    $parameters = array_merge(
+                        $parameters,
+                        $structure->dparameters
+                    );
+                }
+
+                foreach ($parameters as $parameter) {
+
+                    $attribute = strtolower(
+                        $parameter->attribute ?? ''
+                    );
+
+                    $value = strtolower(
+                        $parameter->value ?? ''
+                    );
+
+                    if (
+                        in_array($attribute, [
+                            'filename',
+                            'name'
+                        ]) ||
+                        preg_match(
+                            '/\.(pdf|doc|docx|xls|xlsx|ppt|pptx|zip|rar|7z|jpg|jpeg|png|gif|txt)$/i',
+                            $value
+                        )
+                    ) {
+                        return true;
+                    }
+                }
+
+                if (!empty($structure->parts)) {
+
+                    foreach ($structure->parts as $part) {
+
+                        if ($this->hasAttachments($part)) {
+                            return true;
+                        }
+                    }
+                }
+
+                return false;
+            }
 }

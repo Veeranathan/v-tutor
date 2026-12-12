@@ -64,6 +64,11 @@ class FetchTutorEmailReplies extends Command
                     );
 
                     if (!$header) {
+                          imap_setflag_full(
+                            $inbox,
+                            (string) $emailNumber,
+                            '\\Seen'
+                        );
                         continue;
                     }
             $maxSize = 5 * 1024 * 1024;
@@ -98,6 +103,7 @@ class FetchTutorEmailReplies extends Command
                         $subject,
                         $matches
                     )) {
+                    imap_setflag_full($inbox, (string) $emailNumber, '\\Seen');
                         continue;
                     }
 
@@ -108,17 +114,14 @@ class FetchTutorEmailReplies extends Command
                         ->first();
 
                     if (!$enquiry) {
-
-                        Log::warning('Enquiry not found', [
-                            'reference' => $referenceId
-                        ]);
-
+                        imap_setflag_full($inbox, (string) $emailNumber, '\\Seen');
                         continue;
                     }
 
                     $from = $header->from[0] ?? null;
 
                     if (!$from) {
+                        imap_setflag_full($inbox, (string) $emailNumber, '\\Seen');
                         continue;
                     }
 
@@ -148,7 +151,11 @@ class FetchTutorEmailReplies extends Command
 
                         $senderType = 'parent';
                     } else {
-
+                    imap_setflag_full(
+                            $inbox,
+                            (string) $emailNumber,
+                            '\\Seen'
+                        );
                         continue;
                     }
 
@@ -193,13 +200,11 @@ class FetchTutorEmailReplies extends Command
 
                         continue;
                     }
-
+                    $body = trim(
+                        $this->getEmailBody($inbox, $emailNumber)
+                    );
                     if (empty($body)) {
-
-                        Log::warning('Empty email body', [
-                            'reference' => $referenceId,
-                            'uid' => $uid
-                        ]);
+                    imap_setflag_full($inbox, (string) $emailNumber, '\\Seen');
 
                         continue;
                     }

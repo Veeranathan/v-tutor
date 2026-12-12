@@ -66,8 +66,7 @@ use App\Http\Controllers\Cart\CartController;
 use App\Http\Controllers\Payment\ProgramPaymentController;
 
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
-
-
+use App\Http\Controllers\TutorEnquiryController;
 
 Route::get('/zoom/join/{meetingId}', [ZoomWebhookController::class, 'joinMeeting']);
 // https://your-app.com/zoom/join/{meetingId}?name=Parent+One&email=parent@example.com
@@ -208,6 +207,9 @@ Route::get('forget-password', [ForgotPasswordController::class, 'forget_pass_vie
 Route::post('forget-password/send-mail', [ForgotPasswordController::class, 'sendMail'])->name('user.forget.password');
 Route::get('reset-password/{email_vcode}', [ForgotPasswordController::class, 'resetpassword'])->name('password.confirm');
 Route::post('reset-password/new-password', [ForgotPasswordController::class, 'newPassword'])->name('user.new.password');
+
+Route::post('/tutor/enquiry/send', [TutorEnquiryController::class,'send'])->name('tutor.enquiry.send');
+Route::get('/tutor/enquiry/verify/{token}',[TutorEnquiryController::class, 'verifyGuestEmail'])->name('tutor.enquiry.verify');
 
 Route::get('tutor-public-profile/{slug}', [TeacherDashboardController::class, 'public_profile'])->name('tutor.public.profile');
 Route::get('getdata', [TeacherDashboardController::class, 'getdata'])->name('tutor.public.getdata');

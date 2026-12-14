@@ -2122,7 +2122,6 @@
 $messageUrl = '#';
 $allProgramsUrl = '#';
 $allReviewsUrl = '#';
-$philosophyText = "I focus on building each student's confidence by delivering clear, step-by-step explanations, providing patient and encouraging support, and adapting to their individual learning pace. My goal is to make learning enjoyable, reduce pressure, and help students achieve steady, lasting progress.";
 $philosophyImage = null;
 
 $paths = [
@@ -2596,7 +2595,7 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
             <div class="col-lg-6 mb-4">
                 <div class="vt-card vt-philosophy">
                     <h2>{!! $svg('leaf') !!} My Teaching Philosophy</h2>
-                    <p class="mb-0">{{ $philosophyText }}</p>
+                    <p class="mb-0">{{ $teaching_philosophy }}</p>
 
                     <div class="vt-corner-img">
                         @if($philosophyImage)

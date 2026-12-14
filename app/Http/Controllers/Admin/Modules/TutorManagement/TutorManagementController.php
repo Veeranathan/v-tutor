@@ -134,6 +134,7 @@ public function viewTutorPublicProfile($id, Request $request)
         $record = TutorSkillsCapability::where('tutor_id', $id)->first();
 
         $data['skill_tag'] = $record->skills ?? '';
+        $data['teaching_philosophy'] = $record->teaching_philosophy ?? '';
 
         $data['capability_statement'] = $record->capabilities ?? '';
         $data['video_url'] = $record->video_url ?? '';
@@ -1576,6 +1577,7 @@ public function saveAndShow(Request $request)
         'skills' => 'nullable|string|max:80',
         'capabilities' => 'nullable|string|max:2000',
         'profile_video' => 'nullable|url',
+        'teaching_philosophy' => 'nullable|string|max:400',
     ]);
 
     $user = User::findOrFail($request->tutor_id);
@@ -1596,6 +1598,10 @@ public function saveAndShow(Request $request)
 
     if ($request->has('skills')) {
         $record->skills = $request->input('skills', '');
+    }
+
+    if ($request->has('teaching_philosophy')) {
+    $record->teaching_philosophy = $request->teaching_philosophy;
     }
 
     if ($request->has('capabilities')) {

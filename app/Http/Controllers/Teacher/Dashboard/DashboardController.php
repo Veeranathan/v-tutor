@@ -537,6 +537,11 @@ $data['tutorState'] = State::where(
                 $data['userDetails']->id
             )->value('video_url');
 
+            $data['teaching_philosophy'] = TutorSkillsCapability::where(
+                'tutor_id',
+                $data['userDetails']->id
+            )->value('teaching_philosophy');
+
           $data['isTrialBooked'] = StudentClassBooking::where('student_id', Auth::id())
             ->where('tutor_id', $data['userDetails']->id)
             ->where('is_free_trial', '1')

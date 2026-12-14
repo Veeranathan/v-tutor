@@ -253,7 +253,185 @@
 
     }
 
-    
+    #enquiryModal {
+        z-index: 99999;
+    }
+
+    #enquiryModal * {
+        box-sizing: border-box;
+    }
+
+    #enquiryModal .enq-dialog {
+        max-width: 560px !important;
+        width: calc(100% - 24px);
+        margin: 20px auto;
+    }
+
+    #enquiryModal .enq-box {
+        position: relative;
+        border: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+    }
+
+    #enquiryModal .enq-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 56px 18px 24px;
+        background: linear-gradient(135deg, #d0021b, #8f0013);
+    }
+
+    #enquiryModal .enq-head img {
+        flex: 0 0 56px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid rgba(255, 255, 255, .4);
+    }
+
+    #enquiryModal .enq-head h3 {
+        color: #fff;
+        font-size: 19px;
+        font-weight: 800;
+        margin: 0 0 2px;
+    }
+
+    #enquiryModal .enq-head p {
+        color: rgba(255, 255, 255, .85);
+        font-size: 13px;
+        margin: 0;
+    }
+
+    #enquiryModal .enq-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .2);
+        color: #fff;
+        font-size: 22px;
+        line-height: 28px;
+        cursor: pointer;
+    }
+
+    #enquiryModal .enq-close:hover {
+        background: #fff;
+        color: #d0021b;
+    }
+
+    #enquiryModal .enq-main {
+        padding: 22px 24px 24px;
+    }
+
+    #enquiryModal .enq-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    #enquiryModal .enq-group {
+        margin-bottom: 14px;
+        min-width: 0;
+    }
+
+    #enquiryModal label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #292936;
+        margin-bottom: 6px;
+    }
+
+    #enquiryModal label span {
+        color: #d0021b;
+    }
+
+    #enquiryModal .enq-input {
+        display: block;
+        width: 100%;
+        height: 44px;
+        border: 1px solid #e2e2ea;
+        border-radius: 10px;
+        background: #fafafd;
+        padding: 10px 13px;
+        font-size: 14px;
+    }
+
+    #enquiryModal textarea.enq-input {
+        height: 110px;
+        resize: vertical;
+    }
+
+    #enquiryModal .enq-input:focus {
+        outline: 0;
+        border-color: #d0021b;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(208, 2, 27, .1);
+    }
+
+    #enquiryModal .enq-error {
+        display: block;
+        color: #d0021b;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    #enquiryModal .enq-error:empty {
+        display: none;
+    }
+
+    #enquiryModal .enq-submit {
+        width: 100%;
+        height: 46px;
+        border: 0;
+        border-radius: 10px;
+        background: #d0021b;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    #enquiryModal .enq-submit:hover {
+        background: #b00117;
+    }
+
+    #enquiryModal .enq-submit:disabled {
+        opacity: .6;
+        cursor: wait;
+    }
+
+    #enquiryModal .enq-success {
+        display: none;
+        text-align: center;
+        padding: 40px 10px;
+        color: #12a150;
+        font-weight: 700;
+    }
+
+    @media (max-width: 575px) {
+        #enquiryModal .enq-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        #enquiryModal .enq-head {
+            padding: 14px 50px 14px 16px;
+        }
+
+        #enquiryModal .enq-main {
+            padding: 16px;
+        }
+    }
+
     #introVideoModal {
         z-index: 99998;
         background: rgba(24, 6, 10, .55);
@@ -1337,125 +1515,126 @@
     .vt-cta .vt-btn {
         min-width: 270px;
     }
-@media (max-width: 575px) {
 
-    #guestRegisterModal {
-        padding: 10px !important;
+    @media (max-width: 575px) {
+
+        #guestRegisterModal {
+            padding: 10px !important;
+        }
+
+        #guestRegisterModal .guest-modal-dialog {
+            width: calc(100% - 20px);
+            max-width: 360px;
+            margin: 15px auto;
+        }
+
+        #guestRegisterModal .guest-modal {
+            border-radius: 14px;
+        }
+
+        .text-danger{
+            font-size: 10px;
+            line-height: normal;
+        }
+        #guestRegisterModal .guest-modal-header {
+            padding: 10px 18px 13px;
+        }
+
+        #guestRegisterModal .guest-close {
+            width: 28px;
+            height: 28px;
+            right: 12px;
+            top: 12px;
+            font-size: 21px;
+            line-height: 26px;
+        }
+
+        #guestRegisterModal .guest-tag {
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+
+        #guestRegisterModal .guest-modal-header h3 {
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        #guestRegisterModal .guest-modal-header p {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        #guestRegisterModal .guest-modal-body {
+            padding: 15px 18px 18px;
+        }
+
+        #guestRegisterModal .guest-form-group {
+            margin-bottom: 11px;
+        }
+
+        #guestRegisterModal .guest-form-group label {
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        #guestRegisterModal .guest-input {
+            height: 40px;
+            font-size: 12px;
+            padding: 8px 10px 8px 36px;
+        }
+
+        #guestRegisterModal .guest-input-wrap > i {
+            left: 12px;
+            font-size: 12px;
+        }
+
+        #guestRegisterModal .guest-submit-btn {
+            height: 43px;
+            font-size: 13px;
+        }
+
+        #guestRegisterModal .guest-error {
+            font-size: 11px;
+        }
+
+        #guestRegisterModal .row {
+            margin-left: -6px;
+            margin-right: -6px;
+        }
+
+        #guestRegisterModal .row > [class*="col-"] {
+            padding-left: 6px;
+            padding-right: 6px;
+        }
     }
 
-    #guestRegisterModal .guest-modal-dialog {
-        width: calc(100% - 20px);
-        max-width: 360px;
-        margin: 15px auto;
-    }
+    /* Very small mobile screens */
+    @media (max-width: 360px) {
 
-    #guestRegisterModal .guest-modal {
-        border-radius: 14px;
-    }
+        #guestRegisterModal .guest-modal-dialog {
+            max-width: 320px;
+        }
 
-    .text-danger{
-        font-size: 10px;
-        line-height: normal;
-    }
-    #guestRegisterModal .guest-modal-header {
-        padding: 10px 18px 13px;
-    }
+        #guestRegisterModal .guest-modal-header {
+            padding: 15px 14px 11px;
+        }
 
-    #guestRegisterModal .guest-close {
-        width: 28px;
-        height: 28px;
-        right: 12px;
-        top: 12px;
-        font-size: 21px;
-        line-height: 26px;
-    }
+        #guestRegisterModal .guest-modal-body {
+            padding: 12px 14px 15px;
+        }
 
-    #guestRegisterModal .guest-tag {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
+        #guestRegisterModal .guest-modal-header h3 {
+            font-size: 17px;
+        }
 
-    #guestRegisterModal .guest-modal-header h3 {
-        font-size: 19px;
-        margin-bottom: 5px;
-    }
+        #guestRegisterModal .guest-modal-header p {
+            font-size: 11px;
+        }
 
-    #guestRegisterModal .guest-modal-header p {
-        font-size: 12px;
-        line-height: 1.4;
+        #guestRegisterModal .guest-input {
+            height: 38px;
+        }
     }
-
-    #guestRegisterModal .guest-modal-body {
-        padding: 15px 18px 18px;
-    }
-
-    #guestRegisterModal .guest-form-group {
-        margin-bottom: 11px;
-    }
-
-    #guestRegisterModal .guest-form-group label {
-        font-size: 12px;
-        margin-bottom: 5px;
-    }
-
-    #guestRegisterModal .guest-input {
-        height: 40px;
-        font-size: 12px;
-        padding: 8px 10px 8px 36px;
-    }
-
-    #guestRegisterModal .guest-input-wrap > i {
-        left: 12px;
-        font-size: 12px;
-    }
-
-    #guestRegisterModal .guest-submit-btn {
-        height: 43px;
-        font-size: 13px;
-    }
-
-    #guestRegisterModal .guest-error {
-        font-size: 11px;
-    }
-
-    #guestRegisterModal .row {
-        margin-left: -6px;
-        margin-right: -6px;
-    }
-
-    #guestRegisterModal .row > [class*="col-"] {
-        padding-left: 6px;
-        padding-right: 6px;
-    }
-}
-
-/* Very small mobile screens */
-@media (max-width: 360px) {
-
-    #guestRegisterModal .guest-modal-dialog {
-        max-width: 320px;
-    }
-
-    #guestRegisterModal .guest-modal-header {
-        padding: 15px 14px 11px;
-    }
-
-    #guestRegisterModal .guest-modal-body {
-        padding: 12px 14px 15px;
-    }
-
-    #guestRegisterModal .guest-modal-header h3 {
-        font-size: 17px;
-    }
-
-    #guestRegisterModal .guest-modal-header p {
-        font-size: 11px;
-    }
-
-    #guestRegisterModal .guest-input {
-        height: 38px;
-    }
-}
 
     @media (max-width: 991px) {
         .vt-info {
@@ -1830,6 +2009,97 @@
         height: 130px;
     }
 
+    @media (max-width: 575px) {
+        #enquiryModal .enq-dialog {
+            width: calc(100% - 40px);
+            max-width: 340px !important;
+            margin: 10px auto;
+            min-height: calc(100% - 20px);
+        }
+
+        #enquiryModal .enq-box {
+            border-radius: 14px;
+        }
+
+        #enquiryModal .enq-head {
+            gap: 10px;
+            padding: 10px 44px 10px 14px;
+        }
+
+        #enquiryModal .enq-head img {
+            flex: 0 0 38px;
+            width: 38px;
+            height: 38px;
+            border-width: 2px;
+        }
+
+        #enquiryModal .enq-head h3 {
+            font-size: 15px;
+            margin: 0;
+        }
+
+        #enquiryModal .enq-head p {
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        #enquiryModal .enq-close {
+            top: 10px;
+            right: 10px;
+            width: 26px;
+            height: 26px;
+            font-size: 19px;
+            line-height: 24px;
+        }
+
+        #enquiryModal .enq-main {
+            padding: 12px 14px 14px;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+
+        #enquiryModal .enq-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        #enquiryModal .enq-group {
+            margin-bottom: 8px;
+        }
+
+        #enquiryModal label {
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        #enquiryModal .enq-input {
+            height: 36px;
+            padding: 6px 10px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        #enquiryModal textarea.enq-input {
+            height: 70px;
+        }
+
+        #enquiryModal .enq-error {
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        #enquiryModal .enq-submit {
+            height: 38px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        #enquiryModal .enq-success {
+            padding: 24px 8px;
+            font-size: 13px;
+        }
+    }
+
     @media (max-width: 767px) {
         .vt-card.vt-philosophy {
             padding-right: 22px;
@@ -2191,37 +2461,112 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
             </div>
 
             <div class="vt-actions">
-                {!! $btn($message, 'Message Tutor', 'primary', 'chat') !!}
-
+                <button type="button" class="vt-btn primary" data-toggle="modal" data-target="#enquiryModal">
+                    {!! $svg('chat', 20) !!} <span>Message Tutor</span>
+                </button>
                 @auth
                 @if($userDetails->free_trial == '1' && !$isTrialBooked)
-                    <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
-                        class="vt-btn primary">
-                        <i class="fa fa-calendar"></i>
-                        <span>Book a Trial Session</span>
-                    </a>
+                <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
+                    class="vt-btn primary">
+                    <i class="fa fa-calendar"></i>
+                    <span>Book a Trial Session</span>
+                </a>
                 @else
-                    <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
-                        class="vt-btn primary">
-                        <i class="fa fa-calendar"></i>
-                        <span>Book a Session</span>
-                    </a>
+                <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
+                    class="vt-btn primary">
+                    <i class="fa fa-calendar"></i>
+                    <span>Book a Session</span>
+                </a>
                 @endif
-            @else
+                @else
                 @if($userDetails->free_trial == '1')
-                    <button type="button" class="vt-btn primary"
-                        data-toggle="modal" data-target="#guestRegisterModal">
-                        <i class="fa fa-calendar"></i>
-                        <span>Book a Trial Session</span>
-                    </button>
+                <button type="button" class="vt-btn primary"
+                    data-toggle="modal" data-target="#guestRegisterModal">
+                    <i class="fa fa-calendar"></i>
+                    <span>Book a Trial Session</span>
+                </button>
                 @else
-                    <button type="button" class="vt-btn primary" disabled
-                        style="opacity: 0.5; cursor: not-allowed;">
-                        <i class="fa fa-calendar"></i>
-                        <span>Book a Trial Session</span>
-                    </button>
+                <button type="button" class="vt-btn primary" disabled
+                    style="opacity: 0.5; cursor: not-allowed;">
+                    <i class="fa fa-calendar"></i>
+                    <span>Book a Trial Session</span>
+                </button>
                 @endif
-            @endauth
+                @endauth
+                <div class="modal fade" id="enquiryModal" tabindex="-1" role="dialog" aria-labelledby="enquiryTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered enq-dialog" role="document">
+                        <div class="modal-content enq-box">
+
+                            <div class="enq-head">
+                                <img src="{{ $userDetails->profile_pic ? asset('storage/teacher_profile_pic/' . $userDetails->profile_pic) : public_asset('assets/images/blank1.png') }}" alt="Tutor">
+                                <div>
+                                    <h3 id="enquiryTitle">Message {{ $userDetails->f_name }}</h3>
+                                    <p>Ask about subjects, availability or learning goals.</p>
+                                </div>
+                                <button type="button" class="enq-close" data-dismiss="modal" aria-label="Close">&times;</button>
+                            </div>
+
+                            <div class="enq-main">
+                                <form id="enquiryForm" novalidate>
+                                    @csrf
+                                    <input type="hidden" name="tutor_id" value="{{ $userDetails->id }}">
+
+                                    <div class="enq-row">
+                                        <div class="enq-group">
+                                            <label>Name <span>*</span></label>
+                                            <input type="text" name="name" class="enq-input" maxlength="100" placeholder="Your name" required
+                                                value="{{ Auth::check() ? trim(Auth::user()->f_name . ' ' . Auth::user()->l_name) : '' }}">
+                                            <small class="enq-error" data-error="name"></small>
+                                        </div>
+                                        <div class="enq-group">
+                                            <label>Email Address <span>*</span></label>
+                                            <input type="email" name="email" class="enq-input" maxlength="150" placeholder="you@example.com" required
+                                                value="{{ Auth::check() ? Auth::user()->email : '' }}">
+                                            <small class="enq-error" data-error="email"></small>
+                                        </div>
+                                    </div>
+
+                                    <div class="enq-group">
+                                        <label>Subject <span>*</span></label>
+
+                                        <select name="subject" class="enq-input" required>
+                                            <option value="">Select Subject</option>
+
+                                            @foreach($branches as $branch)
+                                            <option value="{{ $branch->id }}">
+                                                {{ $branch->branch_name }}
+                                            </option>
+                                            @endforeach
+
+                                        </select>
+
+                                        <small class="enq-error" data-error="subject"></small>
+                                    </div>
+
+                                    <div class="enq-group">
+                                        <label>Message <span>*</span></label>
+                                        <textarea name="message" class="enq-input" maxlength="2000" placeholder="Write your message" required></textarea>
+                                        <small class="enq-error" data-error="message"></small>
+                                    </div>
+
+                                    <small class="enq-error" data-error="general"></small>
+                                    <button type="submit" class="enq-submit">Submit Enquiry</button>
+                                </form>
+
+                                @if(auth()->check())
+                                <div class="enq-success">
+                                    &#10004; Your enquiry has been successfully forwarded to the tutor.
+                                </div>
+                                @else
+                                <div class="enq-success">
+                                    &#10004; Kindly verify your email address to forward your enquiry to the tutor.
+                                </div>
+                                @endif
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
                 @if(!empty($tutorVideo))
                 <button type="button"
                     class="vt-btn ghost js-watch-intro"
@@ -2407,23 +2752,23 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
                         </button>
 
                         <div class="vt-programs" id="vtProgramList">
-                     @foreach($learningPrograms as $program)
+                            @foreach($learningPrograms as $program)
 
-                    <a href="{{ route('program.detail', $program['slug']) }}?{{ http_build_query([
+                            <a href="{{ route('program.detail', $program['slug']) }}?{{ http_build_query([
                         'year' => $program['grade_ids']->first(),
                         'state' => \Illuminate\Support\Str::slug($tutorState->state_name ?? '')
                        ]) }}"target="_blank"   rel="noopener noreferrer"
-                    class="vt-program vt-program-item vt-c{{ ($loop->index % 6) + 1 }}">
+                                class="vt-program vt-program-item vt-c{{ ($loop->index % 6) + 1 }}">
 
-                        <strong>{{ $program['name'] }}</strong>
+                                <strong>{{ $program['name'] }}</strong>
 
-                        @if($program['grades']->isNotEmpty())
-                            <span>{{ $program['grades']->implode(', ') }}</span>
-                        @endif
+                                @if($program['grades']->isNotEmpty())
+                                <span>{{ $program['grades']->implode(', ') }}</span>
+                                @endif
 
-                    </a>
+                            </a>
 
-                @endforeach
+                            @endforeach
                         </div>
 
                         <button type="button" class="vt-arrow" id="vtProgramNext" aria-label="Next programs">
@@ -2536,35 +2881,35 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
                 <h2>Ready to get started?</h2>
                 <p>Book a trial session with {{ @$userDetails->f_name }} and see how personalised support can make a difference.</p>
             </div>
-                @auth
-                @if($userDetails->free_trial == '1' && !$isTrialBooked)
-                    <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
-                        class="vt-btn primary">
-                        <i class="fa fa-calendar"></i>
-                        <span>Book a Trial Session</span>
-                    </a>
-                @else
-                    <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
-                        class="vt-btn primary">
-                        <i class="fa fa-calendar"></i>
-                        <span>Book a Session</span>
-                    </a>
-                @endif
+            @auth
+            @if($userDetails->free_trial == '1' && !$isTrialBooked)
+            <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
+                class="vt-btn primary">
+                <i class="fa fa-calendar"></i>
+                <span>Book a Trial Session</span>
+            </a>
             @else
-                @if($userDetails->free_trial == '1')
-                    <button type="button" class="vt-btn primary"
-                        data-toggle="modal" data-target="#guestRegisterModal">
-                        <i class="fa fa-calendar"></i>
-                        <span>Book a Trial Session</span>
-                    </button>
-                @else
-                    <button type="button" class="vt-btn primary" disabled
-                        style="opacity: 0.5; cursor: not-allowed;">
-                        <i class="fa fa-calendar"></i>
-                        <span>Book a Trial Session</span>
-                    </button>
-                @endif
-            @endauth     
+            <a href="{{ url('studentbook-class?search_tutor_slug_studentclass=' . $userDetails->slug . '&search_tutor_id_studentclass=' . $userDetails->id) }}"
+                class="vt-btn primary">
+                <i class="fa fa-calendar"></i>
+                <span>Book a Session</span>
+            </a>
+            @endif
+            @else
+            @if($userDetails->free_trial == '1')
+            <button type="button" class="vt-btn primary"
+                data-toggle="modal" data-target="#guestRegisterModal">
+                <i class="fa fa-calendar"></i>
+                <span>Book a Trial Session</span>
+            </button>
+            @else
+            <button type="button" class="vt-btn primary" disabled
+                style="opacity: 0.5; cursor: not-allowed;">
+                <i class="fa fa-calendar"></i>
+                <span>Book a Trial Session</span>
+            </button>
+            @endif
+            @endauth
         </div>
 
     </div>
@@ -2693,7 +3038,57 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
         });
     });
 
+    $('#enquiryForm').on('submit', function(e) {
+        e.preventDefault();
 
+        var form = $(this);
+        var btn = form.find('.enq-submit');
+        var valid = true;
+
+        form.find('.enq-error').text('');
+
+        form.find('.enq-input').each(function() {
+            var field = $(this);
+            if (!$.trim(field.val()) || !this.checkValidity()) {
+                var msg = field.attr('name') === 'email' ? 'Enter a valid email address.' : 'This field is required.';
+                form.find('[data-error="' + field.attr('name') + '"]').text(msg);
+                valid = false;
+            }
+        });
+
+        if (!valid) return;
+
+        btn.prop('disabled', true).text('Sending...');
+
+        $.ajax({
+            url: "{{ route('tutor.enquiry.send') }}",
+            type: 'POST',
+            data: form.serialize(),
+            dataType: 'json',
+            success: function() {
+                form[0].reset();
+                form.hide();
+                $('#enquiryModal .enq-success').show();
+            },
+            error: function(xhr) {
+                if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
+                    $.each(xhr.responseJSON.errors, function(key, value) {
+                        form.find('[data-error="' + key + '"]').text(value[0]);
+                    });
+                } else {
+                    form.find('[data-error="general"]').text('Something went wrong. Please try again.');
+                }
+            },
+            complete: function() {
+                btn.prop('disabled', false).text('Submit Enquiry');
+            }
+        });
+    });
+
+    $('#enquiryModal').on('hidden.bs.modal', function() {
+        $('#enquiryForm').show().find('.enq-error').text('');
+        $(this).find('.enq-success').hide();
+    });
 
     $(document).ready(function() {
 
@@ -2832,7 +3227,7 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
 
                 },
 
-               error: function(xhr) {
+                error: function(xhr) {
 
                     var response = xhr.responseJSON;
                     var errorHtml = '';
@@ -2886,12 +3281,12 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
             studentStateName.toLowerCase() === tutorStateName.trim().toLowerCase();
 
         if (!isSameState) {
-         $('#state_error')
-    .html(
-        'Sorry! This tutor is available only in ' + tutorStateName +
-        '. Kindly search tutors matching the State criteria.'
-    )
-    .show();
+            $('#state_error')
+                .html(
+                    'Sorry! This tutor is available only in ' + tutorStateName +
+                    '. Kindly search tutors matching the State criteria.'
+                )
+                .show();
 
             $('#guestRegisterSubmit').prop('disabled', true);
         } else {

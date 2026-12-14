@@ -20,7 +20,7 @@ class FetchTutorEmailReplies extends Command
         $password =   env('IMAP_PASSWORD');
 
 
-        $host = env('IMAP_HOST');
+        $host = env('MESSAGING_MAIL_HOST');
         $port = env('IMAP_PORT');
         $encryption = env('IMAP_ENCRYPTION');
         $mailbox = env('IMAP_MAILBOX');

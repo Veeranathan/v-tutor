@@ -16,12 +16,12 @@ class FetchTutorEmailReplies extends Command
 
     public function handle()
     {
-        $username =  env('IMAP_USERNAME');
-        $password =   env('IMAP_PASSWORD');
+        $username =  env('MESSAGING_MAIL_USERNAME');
+        $password =   env('MESSAGING_MAIL_PASSWORD');
 
 
         $host = env('MESSAGING_MAIL_HOST');
-        $port = env('IMAP_PORT');
+        $port = env('MESSAGING_MAIL_IMAP_PORT');
         $encryption = env('IMAP_ENCRYPTION');
         $mailbox = env('IMAP_MAILBOX');
 

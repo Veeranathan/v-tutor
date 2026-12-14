@@ -63,9 +63,9 @@ class SendParentReplyEmail implements ShouldQueue
             ? $branch->branch_name
             : $enquiry->subject;
 
-        $websiteEmail = config('mail.from.address');
+        $websiteEmail = config('mail.messaging_from.address');
 
-        Mail::send('mail.parent-reply', [
+        Mail::mailer('messaging')->send('mail.parent-reply', [
             'enquiry' => $enquiry,
             'messageBody' => $message->message_body,
             'subjectName' => $subjectName

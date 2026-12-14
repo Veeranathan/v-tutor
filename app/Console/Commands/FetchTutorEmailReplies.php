@@ -41,7 +41,7 @@ class FetchTutorEmailReplies extends Command
 
         try {
 
-            $emails = imap_search($inbox, 'UNSEEN');
+            $emails = imap_search($inbox, 'UNSEEN', SE_UID);
 
             if (!$emails) {
 
@@ -54,8 +54,19 @@ class FetchTutorEmailReplies extends Command
 
             $emails = array_slice($emails, 0, 10);
 
-            foreach ($emails as $emailNumber) {
+                foreach ($emails as $uid) {
 
+                    $emailNumber = imap_msgno($inbox, $uid);
+
+                    if (!$emailNumber) {
+                          imap_setflag_full(
+                            $inbox,
+                            (string) $uid,
+                            '\\Seen',
+                            ST_UID
+                        );
+                        continue;
+                    }
                 try {
 
                     $header = imap_headerinfo(
@@ -64,10 +75,11 @@ class FetchTutorEmailReplies extends Command
                     );
 
                     if (!$header) {
-                          imap_setflag_full(
+                        imap_setflag_full(
                             $inbox,
-                            (string) $emailNumber,
-                            '\\Seen'
+                            (string) $uid,
+                            '\\Seen',
+                            ST_UID
                         );
                         continue;
                     }
@@ -82,13 +94,12 @@ class FetchTutorEmailReplies extends Command
             $emailSize = $overview[0]->size ?? 0;
 
             if ($emailSize > $maxSize) {
-
-                imap_setflag_full(
-                    $inbox,
-                    (string) $emailNumber,
-                    '\\Seen'
-                );
-
+              imap_setflag_full(
+                        $inbox,
+                        (string) $uid,
+                        '\\Seen',
+                        ST_UID
+                    );
                 $this->warn('Email rejected: Maximum 5 MB allowed.');
 
                     continue;
@@ -103,8 +114,15 @@ class FetchTutorEmailReplies extends Command
                         $subject,
                         $matches
                     )) {
-                    imap_setflag_full($inbox, (string) $emailNumber, '\\Seen');
-                        continue;
+
+                    imap_setflag_full(
+                            $inbox,
+                            (string) $uid,
+                            '\\Seen',
+                            ST_UID
+                        );
+
+                    continue;
                     }
 
                     $referenceId = strtoupper($matches[0]);
@@ -114,15 +132,25 @@ class FetchTutorEmailReplies extends Command
                         ->first();
 
                     if (!$enquiry) {
-                        imap_setflag_full($inbox, (string) $emailNumber, '\\Seen');
+                        imap_setflag_full(
+                            $inbox,
+                            (string) $uid,
+                            '\\Seen',
+                            ST_UID
+                        );                        
                         continue;
                     }
 
                     $from = $header->from[0] ?? null;
 
                     if (!$from) {
-                        imap_setflag_full($inbox, (string) $emailNumber, '\\Seen');
-                        continue;
+                        imap_setflag_full(
+                            $inbox,
+                            (string) $uid,
+                            '\\Seen',
+                            ST_UID
+                        );
+                    continue;
                     }
 
                     $senderEmail = strtolower(
@@ -151,18 +179,16 @@ class FetchTutorEmailReplies extends Command
 
                         $senderType = 'parent';
                     } else {
-                    imap_setflag_full(
+                   imap_setflag_full(
                             $inbox,
-                            (string) $emailNumber,
-                            '\\Seen'
+                            (string) $uid,
+                            '\\Seen',
+                            ST_UID
                         );
                         continue;
                     }
 
-                    $uid = imap_uid(
-                        $inbox,
-                        $emailNumber
-                    );
+                   
 
                     $providerId = 'imap:INBOX:' . $uid;
 
@@ -173,10 +199,11 @@ class FetchTutorEmailReplies extends Command
                         )->exists()
                     ) {
 
-                        imap_setflag_full(
+                       imap_setflag_full(
                             $inbox,
-                            (string) $emailNumber,
-                            '\\Seen'
+                            (string) $uid,
+                            '\\Seen',
+                            ST_UID
                         );
 
                         continue;
@@ -188,11 +215,12 @@ class FetchTutorEmailReplies extends Command
                     );
                     if ($this->hasAttachments($structure)) {
 
-                        imap_setflag_full(
-                            $inbox,
-                            (string) $emailNumber,
-                            '\\Seen'
-                        );
+                      imap_setflag_full(
+                        $inbox,
+                        (string) $uid,
+                        '\\Seen',
+                        ST_UID
+                    );
 
                         $this->warn(
                             'Attachment detected. Email rejected: ' . $referenceId
@@ -204,8 +232,12 @@ class FetchTutorEmailReplies extends Command
                         $this->getEmailBody($inbox, $emailNumber)
                     );
                     if (empty($body)) {
-                    imap_setflag_full($inbox, (string) $emailNumber, '\\Seen');
-
+                        imap_setflag_full(
+                            $inbox,
+                            (string) $uid,
+                            '\\Seen',
+                            ST_UID
+                        );
                         continue;
                     }
 
@@ -261,10 +293,11 @@ class FetchTutorEmailReplies extends Command
                         );
                     }
 
-                    imap_setflag_full(
+                 imap_setflag_full(
                         $inbox,
-                        (string) $emailNumber,
-                        '\\Seen'
+                        (string) $uid,
+                        '\\Seen',
+                        ST_UID
                     );
 
                     $this->info(

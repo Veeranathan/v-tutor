@@ -63,9 +63,9 @@ class SendTutorReplyEmail implements ShouldQueue
             ? $branch->branch_name
             : $enquiry->subject;
 
-        $websiteEmail = config('mail.from.address');
+        $websiteEmail = config('mail.messaging_from.address');
 
-        Mail::send('mail.tutor-reply', [
+        Mail::mailer('messaging')->send('mail.tutor-reply', [
             'enquiry' => $enquiry,
             'messageBody' => $message->message_body,
             'subjectName' => $subjectName,

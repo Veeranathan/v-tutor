@@ -43,6 +43,15 @@ return [
             'password' => env('MAIL_PASSWORD'),
             'timeout' => null,
         ],
+        'messaging' => [
+            'transport' => 'smtp',
+            'host' => env('MESSAGING_MAIL_HOST'),
+            'port' => env('MESSAGING_MAIL_PORT', 465),
+            'encryption' => env('MESSAGING_MAIL_ENCRYPTION', 'ssl'),
+            'username' => env('MESSAGING_MAIL_USERNAME'),
+            'password' => env('MESSAGING_MAIL_PASSWORD'),
+            'timeout' => null,
+        ],
 
         'ses' => [
             'transport' => 'ses',
@@ -89,6 +98,10 @@ return [
     | used globally for all e-mails that are sent by your application.
     |
     */
+    'messaging_from' => [
+            'address' => env('MESSAGING_MAIL_FROM_ADDRESS'),
+            'name' => env('MESSAGING_MAIL_FROM_NAME'),
+        ],
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'signup@v-tutor.com.au'),

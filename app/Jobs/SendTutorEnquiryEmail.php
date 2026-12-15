@@ -10,6 +10,8 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
 
 class SendTutorEnquiryEmail implements ShouldQueue
 {
@@ -29,6 +31,13 @@ class SendTutorEnquiryEmail implements ShouldQueue
 
     public function handle()
     {
+        Log::debug('Tutor Enquiry Mail Configuration', [
+            'messaging_host' => config('mail.mailers.messaging.host'),
+            'messaging_username' => config('mail.mailers.messaging.username'),
+            'messaging_from_address' => config('mail.messaging_from.address'),
+            'messaging_from_name' => config('mail.messaging_from.name'),
+        ]);
+        
         $enquiry = TutorEnquiry::with([
             'tutor',
             'messages'

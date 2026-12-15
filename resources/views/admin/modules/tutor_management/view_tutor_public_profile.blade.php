@@ -766,6 +766,7 @@ $navItems = [
 
                 @php
                 $ppSkillTag = @$skill_tag;
+                $ppTeachingPhilosophy = @$teaching_philosophy;
                 $ppCapability = @$capability_statement ?: '';
                 $ppVideoUrl = @$video_url;
 
@@ -824,13 +825,28 @@ $navItems = [
                     </div>
 
                     <div class="tw-pp-card">
-                        <div class="tw-pp-head" style="margin-bottom:4px;">
-                            <h3 class="tw-pp-title">Teaching Philosophy</h3>
-                            <span class="tw-pp-note">Read only · Tutor-managed</span>
+                        <div class="tw-pp-head">
+                            <div>
+                                <h3 class="tw-pp-title">Teaching Philosophy</h3>
+                                <p class="tw-pp-desc">Enter, edit, or replace the tutor's teaching philosophy.</p>
+                            </div>
+                            <div class="tw-pp-actions">
+                                <button type="button" class="tw-btn-light" id="editPhilosophy">
+                                    <i class="fas fa-pen"></i> Edit
+                                </button>
+                                <button type="button" class="tw-btn-red" id="savePhilosophy">
+                                    Save Changes
+                                </button>
+                            </div>
                         </div>
-                        <p class="tw-text">{{ @$user->teaching_philosophy ?: '—' }}</p>
-                    </div>
-
+                   <textarea
+                    class="tw-textarea"
+                    id="teaching_philosophy"
+                    rows="5"
+                    maxlength="400"
+                    placeholder="Write the tutor's teaching philosophy..."
+                    > {{ $ppTeachingPhilosophy }}</textarea>
+                </div>
                     <div class="tw-pp-card">
                         <div class="tw-pp-head">
                             <h3 class="tw-pp-title">YouTube Introduction Video <span class="tw-pill tw-pill-optional">Optional</span></h3>
@@ -886,6 +902,7 @@ $navItems = [
 
         var $capability = $('#capability_text');
         var $skill = $('#skill_tag');
+        var $philosophy = $('#teaching_philosophy');
 
 
         function notify(ok, msg) {
@@ -1071,6 +1088,32 @@ $navItems = [
                 saveCapability();
             });
 
+            $('#editPhilosophy').on('click', function() {
+                $philosophy.prop('readonly', false).focus();
+            });
+
+            $('#savePhilosophy').on('click', function() {
+
+                var philosophy = $.trim($philosophy.val());
+
+                if (philosophy === '') {
+                    notify(false, 'Please enter Teaching Philosophy.');
+                    return;
+                }
+
+                if (philosophy.length > 400) {
+                    notify(false, 'Teaching Philosophy maximum is 400 characters.');
+                    return;
+                }
+
+                post(cfg.save, {
+                    tutor_id: cfg.tutor,
+                    teaching_philosophy: philosophy
+                }, function() {
+                    $philosophy.prop('readonly', true);
+                });
+
+            });
         $('#saveVideo').on('click', function() {
 
             var videoUrl = $.trim($('#profile_video').val());

@@ -28,6 +28,7 @@ use App\Models\BookingToReviews;
 // jayatri get enable disable bookings
 use App\Models\AdminDisableBookingDates;
 use App\Models\AdminDisableBookings;
+use App\Models\Branch;
 use App\Models\Payments;
 use App\Models\TutorSkillsCapability;
 
@@ -536,11 +537,26 @@ $data['tutorState'] = State::where(
                 $data['userDetails']->id
             )->value('video_url');
 
+            $data['teaching_philosophy'] = TutorSkillsCapability::where(
+                'tutor_id',
+                $data['userDetails']->id
+            )->value('teaching_philosophy');
+
           $data['isTrialBooked'] = StudentClassBooking::where('student_id', Auth::id())
             ->where('tutor_id', $data['userDetails']->id)
             ->where('is_free_trial', '1')
             ->whereNotIn('booking_status', ['C'])
             ->exists();
+            $tutorBranchIds = TutorshipPlan::where('teacher_id', $data['userDetails']->id)
+                ->where('status', 'A')
+                ->pluck('branch_id')
+                ->unique()
+                ->toArray();
+
+            $data['branches'] = Branch::whereIn('id', $tutorBranchIds)
+                ->where('status', 'A')
+                ->orderBy('display_order', 'ASC')
+                ->get();
         return view('teacher.modules.public_profile.teacher_public_profile')->with($data);
     }else{
         return view('errors.404');

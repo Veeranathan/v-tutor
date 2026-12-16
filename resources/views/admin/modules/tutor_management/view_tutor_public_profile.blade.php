@@ -845,7 +845,10 @@ $navItems = [
                     rows="5"
                     maxlength="400"
                     placeholder="Write the tutor's teaching philosophy..."
-                    > {{ $ppTeachingPhilosophy }}</textarea>
+                    readonly> {{ $ppTeachingPhilosophy }}</textarea>
+                     <p class="tw-counter">
+                        <span id="philosophyCount">0</span> / 400
+                    </p>
                 </div>
                     <div class="tw-pp-card">
                         <div class="tw-pp-head">
@@ -990,6 +993,16 @@ $navItems = [
         updateCount();
 
         $capability.on('input', updateCount);
+
+            function updatePhilosophyCount() {
+                $('#philosophyCount').text($philosophy.val().length);
+            }
+
+            updatePhilosophyCount();
+
+            $philosophy.on('input', function() {
+                updatePhilosophyCount();
+            });
 
         $('#editCapability').on('click', function() {
 

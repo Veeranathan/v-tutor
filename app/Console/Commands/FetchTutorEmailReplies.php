@@ -58,15 +58,7 @@ class FetchTutorEmailReplies extends Command
 
                     $emailNumber = imap_msgno($inbox, $uid);
 
-                    if (!$emailNumber) {
-                          imap_setflag_full(
-                            $inbox,
-                            (string) $uid,
-                            '\\Seen',
-                            ST_UID
-                        );
-                        continue;
-                    }
+
                 try {
 
                     $header = imap_headerinfo(
@@ -74,16 +66,16 @@ class FetchTutorEmailReplies extends Command
                         $emailNumber
                     );
 
-                    if (!$header) {
+                 if (!$header) {
                         imap_setflag_full(
                             $inbox,
                             (string) $uid,
                             '\\Seen',
                             ST_UID
                         );
-                        continue;
-                    }
-            $maxSize = 5 * 1024 * 1024;
+                            continue;
+                        }            
+                $maxSize = 5 * 1024 * 1024;
 
             $overview = imap_fetch_overview(
                 $inbox,
@@ -141,19 +133,19 @@ class FetchTutorEmailReplies extends Command
                         continue;
                     }
 
-                    $from = $header->from[0] ?? null;
+                 $from = $header->from[0] ?? null;
 
-                    if (!$from) {
-                        imap_setflag_full(
+if (!$from) {
+         imap_setflag_full(
                             $inbox,
                             (string) $uid,
                             '\\Seen',
                             ST_UID
                         );
-                    continue;
-                    }
+                            continue;
+                        }
 
-                    $senderEmail = strtolower(
+                     $senderEmail = strtolower(
                         ($from->mailbox ?? '') . '@' .
                             ($from->host ?? '')
                     );
@@ -179,7 +171,7 @@ class FetchTutorEmailReplies extends Command
 
                         $senderType = 'parent';
                     } else {
-                   imap_setflag_full(
+                          imap_setflag_full(
                             $inbox,
                             (string) $uid,
                             '\\Seen',

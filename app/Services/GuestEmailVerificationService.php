@@ -23,14 +23,18 @@ class GuestEmailVerificationService
             'token' => $token
         ]);
 
-        Mail::send(
+        Mail::mailer('messaging')->send(
             'mail.tutor-enquiry-verification',
             [
                 'name' => $enquiry->sender_name,
                 'verificationUrl' => $verificationUrl,
             ],
             function ($mail) use ($enquiry) {
-                $mail->to($enquiry->sender_email)
+            $mail->from(
+            config('mail.messaging_from.address'),
+            config('mail.messaging_from.name')
+            )
+                ->to($enquiry->sender_email)
                     ->subject('Verify Your V-Tutor Enquiry Email');
             }
         );
@@ -82,13 +86,17 @@ public function verify($token)
 
     $enquiry = TutorEnquiry::findOrFail($enquiryId);
 
-    Mail::send(
+    Mail::mailer('messaging')->send(
         'mail.guest_email_verified',
         [
             'name' => $enquiry->sender_name,
         ],
         function ($mail) use ($enquiry) {
-            $mail->to($enquiry->sender_email)
+             $mail->from(
+            config('mail.messaging_from.address'),
+            config('mail.messaging_from.name')
+        )
+            ->to($enquiry->sender_email)
                 ->subject('Your Email Has Been Successfully Verified');
         }
     );

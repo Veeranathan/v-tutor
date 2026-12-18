@@ -307,14 +307,18 @@ $hasAdvanced = !empty(request('availability')) || request()->filled('review')
                             @endif
                         </ul>
 
-                        @if ($programChips->isNotEmpty())
-                        <div class="vt-prog-title">Learning Programs <span>|</span> Support</div>
-                        <div class="vt-chips">
-                            @foreach ($programChips as $chip)
+                <div class="vt-prog-title">
+                    Learning Programs <span>|</span> Support
+                </div>
+                <div class="vt-chips">
+                    @if ($programChips->isNotEmpty())
+                        @foreach ($programChips as $chip)
                             <span class="vt-chip">{{ $chip }}</span>
-                            @endforeach
-                        </div>
-                        @endif
+                        @endforeach
+                    @else
+                        <span class="vt-chip">No Learning Program Available</span>
+                    @endif
+                </div>
 
                         <div class="vt-card-foot">
                             <p>{{ \Illuminate\Support\Str::limit(strip_tags($tutor->capabilities ?? ''), 110) }}</p>
@@ -1354,36 +1358,42 @@ $(function () {
             }
 
             // Learning programs
-            var programs = '';
+           // Learning programs
+var programs = '';
 
-            if (
-                tutor.learning_programs &&
-                tutor.learning_programs.length
-            ) {
+programs += `
+    <div class="vt-prog-title">
+        Learning Programs <span>|</span> Support
+    </div>
 
-                programs += `
-                    <div class="vt-prog-title">
-                        Learning Programs <span>|</span> Support
-                    </div>
+    <div class="vt-chips">
+`;
+if (
+    Array.isArray(tutor.learning_programs) &&
+    tutor.learning_programs.length > 0
+) {
 
-                    <div class="vt-chips">
-                `;
+    tutor.learning_programs
+        .slice(0, 4)
+        .forEach(function (chip) {
 
-                tutor.learning_programs
-                    .slice(0, 4)
-                    .forEach(function (chip) {
+            programs += `
+                <span class="vt-chip">
+                    ${escapeHtml(chip)}
+                </span>
+            `;
 
-                        programs += `
-                            <span class="vt-chip">
-                                ${escapeHtml(chip)}
-                            </span>
-                        `;
+        });
 
-                    });
+} else {
 
-                programs += '</div>';
-
-            }
+    programs += `
+        <span class="vt-chip">
+            No Learning Program Available
+        </span>
+    `;
+}
+programs += '</div>';   
 
             var yearRange = tutor.year_levels
                 ? `

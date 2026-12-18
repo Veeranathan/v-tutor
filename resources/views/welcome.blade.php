@@ -852,6 +852,7 @@
     }
     .specialists-section {
         padding: 60px 0;
+        padding-bottom: 20px;
         background-color: #ffffff;
         font-family: Arial, sans-serif;
     }
@@ -930,7 +931,7 @@
     }
 
     .tutor-qualifications li {
-        font-size: 0.78rem;
+        font-size: 0.65rem;
         color: #374151;
         font-weight: 600;
         margin-bottom: 6px;
@@ -946,15 +947,16 @@
 
     .specialises-label {
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: 800;
         color: #111827;
         margin-bottom: 6px;
     }
 
     .tutor-specialties li {
-        font-size: 0.78rem;
+        font-size: 0.70rem;
         color: #4b5563;
         margin-bottom: 4px;
+        font-weight: 600;
         position: relative;
         padding-left: 10px;
     }
@@ -981,6 +983,79 @@
     box-sizing: border-box;
 }
 
+    .specialists-section .row > .col-lg-4 {
+        position: relative;
+    }
+
+    #testimonialsCarousel {
+        position: absolute !important;
+        top: 0;
+        bottom: 0;
+        left: calc(var(--bs-gutter-x, 1.5rem) * .5);
+        right: calc(var(--bs-gutter-x, 1.5rem) * .5);
+        display: flex !important;
+        flex-direction: column;
+    }
+
+    #testimonialsCarousel .owl-stage-outer {
+        display: block !important;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+    }
+
+    #testimonialsCarousel .owl-stage {
+        display: flex !important;
+        height: 100%;
+    }
+
+    #testimonialsCarousel .owl-item {
+        display: flex;
+        height: 100%;
+    }
+
+    #testimonialsCarousel .owl-item .item {
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+
+    #testimonialsCarousel .testimonial-card {
+        height: calc(100% - 8px);   /* 2px top + 6px bottom margin */
+    }
+
+    #testimonialsCarousel .owl-dots {
+        flex: 0 0 auto;
+    }
+
+    .testimonial-text {
+        max-height: none;
+    }
+    .vt-rating {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color:  #0b1f4d;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .tutor-state{
+        color:  #d0021b;
+        font-size: 14px;
+        font-weight: 800;
+    }
+    .vt-rating i {
+        color: #f5a623;
+
+    }
+
+    .vt-rating small {
+        color: #777;
+        font-size: 12px;
+        font-weight: 400;
+    }
     .quote-icon {
         color: #c21f34;
         font-size: 2rem;
@@ -1009,6 +1084,10 @@
         .tutor-card {
             flex-direction: column;
             text-align: center;
+        }
+        .vt-rating{
+        margin-top: -24px;
+        padding-left: 6%;
         }
         .tutor-details-grid {
             grid-template-columns: 1fr;
@@ -1049,22 +1128,98 @@
     display: flex;
     flex-wrap: wrap;
 }
-
-.specialists-section .col-12 {
-    display: flex;
-    flex-direction: column;
+#tutorsCarousel .owl-stage-outer,
+#testimonialsCarousel .owl-stage-outer {
+    padding: 0;                
+    display: block !important;  
 }
 
-/*  Owl Carousel containers to expand and match full height */
-#tutorsCarousel, 
-#testimonialsCarousel,
-#tutorsCarousel .owl-stage-outer,
-#testimonialsCarousel .owl-stage-outer,
 #tutorsCarousel .owl-stage,
 #testimonialsCarousel .owl-stage {
     display: flex !important;
+}
+
+#tutorsCarousel .owl-item,
+#testimonialsCarousel .owl-item {
+    display: flex;
+    flex: 0 0 auto;           
+}
+
+#tutorsCarousel .owl-item .item,
+#testimonialsCarousel .owl-item .item {
+    display: flex;
+    width: 100%;
+}
+
+.tutor-card,
+.testimonial-card {
+    height: auto;
     flex: 1 1 auto;
-    height: 100%;
+    width: calc(100% - 10px);
+    margin: 2px 5px 6px 5px;      
+    box-sizing: border-box;
+}
+.tutor-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    text-align: left;
+    gap: 16px;
+}
+
+.tutor-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.tutor-head {
+    flex: 1;
+    min-width: 0;
+}
+
+.tutor-details-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+}
+
+.tutor-qualifications li {
+    font-size: 0.78rem;
+}
+
+.tutor-specialties li {
+    font-size: 0.8rem;
+}
+
+.vt-btn-outlines {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1.5px solid  #e11d48;
+        color:  #e11d48;
+        background: #fff;
+        border-radius: 22px;
+        padding: 7px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: .2s;
+    }
+
+    .vt-btn-outlines:hover {
+        background: #e11d48;
+        color: #fff;
+        text-decoration: none;
+    }
+@media (max-width: 576px) {
+    .tutor-card {
+        align-items: stretch !important;
+        text-align: left;
+    }
+    .tutor-details-grid {
+        grid-template-columns: 1fr;
+    }
 }
 /* Ensure mobile layout stacks vertically cleanly without stretching image */
 @media (max-width: 576px) {
@@ -1251,6 +1406,7 @@
     color: #ffffff;
     border-color: #ffffff;
 }
+
 
 @media (max-width: 991px) {
     .cta-buttons-wrapper {
@@ -1738,129 +1894,256 @@
         <div class="row g-4">
             
             <!-- Left Column: Tutors Carousel -->
-            <div class="col-12 col-lg-8">
-                <div class="owl-carousel owl-theme" id="tutorsCarousel">
-                    
-                    <!-- Tutor Card 1 -->
+           
+        <div class="col-12 col-lg-8">
+            <div class="owl-carousel owl-theme" id="tutorsCarousel">
+
+                @forelse($tutors as $tutor)
+                    @php
+                        $plans = $tutor->getTutorShipPlan ?? collect();
+                        $subjects = $plans->pluck('getSubject')
+                            ->filter()
+                            ->unique('id')
+                            ->pluck('subject_name')
+                            ->filter()
+                            ->values();
+
+                    $grades = $plans->pluck('getGrade')
+                        ->filter()
+                        ->unique('id')
+                        ->pluck('grade_name')
+                        ->filter()
+                        ->values();
+
+                $yearNumbers = $grades
+                    ->map(function ($grade) {
+                        preg_match('/(\d+)/', $grade, $matches);
+                        return isset($matches[1]) ? (int) $matches[1] : null;
+                    })
+                    ->filter()
+                    ->unique()
+                    ->sort()
+                    ->values();
+
+                $yearGroups = [];
+
+                foreach ($yearNumbers as $year) {
+
+                    $lastIndex = count($yearGroups) - 1;
+
+                    if (
+                        $lastIndex >= 0 &&
+                        $year === end($yearGroups[$lastIndex]) + 1
+                    ) {
+                        $yearGroups[$lastIndex][] = $year;
+                    } else {
+                        $yearGroups[] = [$year];
+                    }
+                }
+
+                $formattedGrades = collect($yearGroups)
+                    ->map(function ($group) {
+
+                        if (count($group) === 1) {
+                            return 'Year ' . $group[0];
+                        }
+
+                        return 'Year ' . $group[0] . '–' . end($group);
+                    });
+
+                        $dayNames = [
+                            1 => 'Monday',
+                            2 => 'Tuesday',
+                            3 => 'Wednesday',
+                            4 => 'Thursday',
+                            5 => 'Friday',
+                            6 => 'Saturday',
+                            7 => 'Sunday',
+                        ];
+
+                        $slotsByDay = ($tutor->getMyAvailability ?? collect())
+                            ->groupBy('day');
+
+                        $availableDays = collect($dayNames)
+                            ->filter(function ($label, $num) use ($slotsByDay) {
+                                return isset($slotsByDay[$num])
+                                    && $slotsByDay[$num]->isNotEmpty();
+                            })
+                            ->map(function ($label) {
+                                return substr($label, 0, 3);
+                            })
+                            ->values();
+
+                $academics = collect($tutor->getTutorAcademic ?? []);
+
+                $qualLabels = [
+                    1  => 'Certificate I',
+                    2  => 'Certificate II',
+                    3  => 'Certificate III',
+                    4  => 'Certificate IV',
+                    5  => 'Diploma',
+                    6  => 'Advanced Diploma',
+                    7  => 'Vocational Graduate Certificate',
+                    8  => 'Vocational Graduate Diploma',
+                    9  => 'Associate Degree',
+                    10 => 'Bachelor’s Degree',
+                    11 => 'Bachelor Honours Degree',
+                    12 => 'Graduate Certificate',
+                    13 => 'Graduate Diploma',
+                    14 => 'Master’s Degree',
+                    15 => 'Doctoral Degree / PhD',
+                ];
+
+                $academicDetails = $academics->map(function ($item) use ($qualLabels) {
+
+            return [
+                'qualification' => $qualLabels[$item->qualification] ?? '',
+                'field' => $item->getFieldStudy->field_of_study ?? '',
+            ];
+
+        })->filter(function ($item) {
+            return $item['qualification'] || $item['field'];
+        })->first();
+
+                        $learningPrograms = $learning_programs ?? collect();
+
+                        $fullName = $tutor->f_name;
+                        $avg = $tutor->total_no_of_reviews > 0
+            ? ($tutor->total_rating / $tutor->total_no_of_reviews)
+            : 0;
+        $profile = route('tutor.public.profile', ['slug' => $tutor->slug]);
+        $stateMap = [
+                    'New South Wales' => 'NSW',
+                    'Victoria' => 'VIC',
+                    'Queensland' => 'QLD',
+                    'South Australia' => 'SA',
+                    'Western Australia' => 'WA',
+                    'Tasmania' => 'TAS',
+                    'Australian Capital Territory' => 'ACT',
+                    'Northern Territory' => 'NT',
+                ];  
+            @endphp
                     <div class="item">
                         <div class="tutor-card">
-                            <img src="{{ public_asset('assets/images/team/tutor-4.jpg') }}" alt="Nina" class="tutor-avatar">
-                            <div class="tutor-info">
-                                <h3 class="tutor-name">Nina</h3>
-                                <div class="tutor-role">Primary Numeracy Specialist</div>
-                                
-                                <div class="tutor-details-grid">
-                                    <ul class="tutor-qualifications">
-                                        <li><i class="fas fa-check"></i> B.Ed Primary Education</li>
-                                        <li><i class="fas fa-check"></i> 8 years’ teaching experience</li>
-                                        <li><i class="fas fa-check"></i> WWCC verified</li>
-                                        <li><i class="fas fa-check"></i> Primary Mathematics Specialist</li>
-                                        <li><i class="fas fa-check"></i> Years 1-6 Mathematics</li>
-                                    </ul>
-                                    <div>
-                                        <div class="specialises-label">Specialises in:</div>
-                                        <ul class="tutor-specialties">
-                                            <li>Number sense</li>
-                                            <li>Numeracy intervention</li>
-                                            <li>Years 1–6 Mathematics</li>
-                                            <li>Primary Mathematics Foundations</li>
-                                            <li>Building Mathematical Confidence</li>
-                                        </ul>
+                            <div class="tutor-top">
+                                @if($tutor->avatar || $tutor->profile_pic)
+                                    @if($tutor->profile_pic)
+                                        <img class="tutor-avatar"
+                                            src="{{ asset('storage/teacher_profile_pic/' . $tutor->profile_pic) }}"
+                                            alt="{{ $fullName }}">
+                                    @else
+                                        <img class="tutor-avatar"
+                                            src="{{ public_asset('assets/images/' . $tutor->avatar) }}"
+                                            alt="{{ $fullName }}">
+                                    @endif
+                                @else
+                                    <img class="tutor-avatar selected_avatar_upd"
+                                        src="{{ public_asset('assets/images/blank1.png') }}"
+                                        alt="{{ $fullName }}">
+                                @endif
+                                <div class="tutor-head">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h3 class="tutor-name">
+                                            {{ $fullName }}
+                                            <span class="tutor-state">
+                                                ({{ $stateMap[$tutor->getState->state_name] ?? $tutor->getState->state_name }})
+                                            </span>
+                                        </h3>
+                                        @if($tutor->total_no_of_reviews > 0)
+                                            <span class="vt-rating">
+                                                <i class="fa fa-star"></i>
+                                                {{ number_format($tutor->avg_review, 1) }}
+                                                <small>({{ $tutor->total_no_of_reviews }})</small>
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <div class="tutor-role">
+                                        {{ $tutor->tutorSkillsCapability->skills ?? 'Professional Tutor' }}
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Tutor Card 2 -->
-                    <div class="item">
-                        <div class="tutor-card">
-                            <img src="{{ public_asset('assets/images/team/Krishna.jpg') }}" alt="THUY Y VAN" class="tutor-avatar">
-                            <div class="tutor-info">
-                                <h3 class="tutor-name">Krishna</h3>
-                                <div class="tutor-role">Senior Biology Specialist</div>
-                                
-                                <div class="tutor-details-grid">
-                                    <ul class="tutor-qualifications">
-                                        <li><i class="fas fa-check"></i> Master’s Degree - Education</li>
-                                        <li><i class="fas fa-check"></i> Biology Senior - Yrs 11–12</li>
-                                        <li><i class="fas fa-check"></i> Science & Technology</li>
-                                        <li><i class="fas fa-check"></i> VCE, IB & HSC Curricula</li>
-                                    </ul>
-                                    <div>
-                                        <div class="specialises-label">Specialises in:</div>
-                                        <ul class="tutor-specialties">
-                                            <li>Biology & Env Science</li>
-                                            <li>Senior Secondary Biology</li>
-                                            <li>VCE Science</li>
-                                            <li>IB Science</li>
-                                            <li>HSC Science</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tutor Card 3 -->
-                    <div class="item">
-                        <div class="tutor-card">
-                            <img src="{{ public_asset('assets/images/team/parla.png') }}" alt="Yuk Chun" class="tutor-avatar">
-                            <div class="tutor-info">
-                                <h3 class="tutor-name">Parla</h3>
-                                <div class="tutor-role">Mathematics & English Tutor</div>
-            
                             <div class="tutor-details-grid">
                                 <ul class="tutor-qualifications">
-                                    <li><i class="fas fa-check"></i> Bachelor’s Degree - Engineering</li>
-                                    <li><i class="fas fa-check"></i> Mathematics - Years 3–10</li>
-                                    <li><i class="fas fa-check"></i> English - Years 8–9</li>
-                                    <li><i class="fas fa-check"></i> Selective School Entry Experience</li>
+                                    @if($academicDetails)
+                                        <li>
+                                            <i class="fas fa-check"></i>
+                                            <div>{{ $academicDetails['qualification'] }} - {{ $academicDetails['field'] }}</div>
+                                        </li>
+                                    @endif
+
+                                    @if(!empty($branch))
+                                        <li>
+                                            <i class="fas fa-check"></i>
+                                            <div>{{ $branch }}</div>
+                                        </li>
+                                    @endif
+
+                                    @if($formattedGrades->isNotEmpty())
+                                        <li>
+                                            <i class="fas fa-check"></i>
+                                            <div>{{ $formattedGrades->implode(', ') }}</div>
+                                        </li>
+                                    @endif
+
+                                    @if($availableDays->isNotEmpty())
+                                        <li>
+                                            <i class="fas fa-check"></i>
+                                            <div>{{ $availableDays->implode(', ') }}</div>
+                                        </li>
+                                    @endif
+
+                                    @foreach($subjects as $subject)
+                                        @if(!empty(trim($subject)))
+                                            <li>
+                                                <i class="fas fa-check"></i>
+                                                <div>{{ $subject }}</div>
+                                            </li>
+                                        @endif
+                                    @endforeach
                                 </ul>
+
                                 <div>
                                     <div class="specialises-label">Specialises in:</div>
-                                        <ul class="tutor-specialties">
-                                            <li>Mathematics Foundations</li>
-                                            <li>Concept Reinforcement</li>
+
+                                    <ul class="tutor-specialties">
+                                        @php
+                                            $tutorLearningPrograms = $learning_programs[$tutor->id] ?? collect();
+                                        @endphp
+
+                                        @forelse($tutorLearningPrograms->take(4) as $program)
+                                            @if(!empty($program->name))
+                                                <li>{{ $program->name }}</li>
+                                            @endif
+                                        @empty
                                             <li>Personalised Learning Support</li>
-                                            <li>Building Student Confidence</li>
-                                        </ul>
-                                    </div>
+                                        @endforelse
+                                    </ul>
                                 </div>
+                            </div>
+                            <div class="d-flex justify-content-end mt-auto">
+                                <a href="{{ $profile }}"
+                                target="_blank"
+                                class="vt-btn-outlines save_input_data_on_click"
+                                data-type="PP"
+                                data-id="{{ $tutor->id }}">
+                                    View Profile
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Tutor Card 4 -->
+        
+                @empty
                     <div class="item">
                         <div class="tutor-card">
-                            <img src="{{ public_asset('assets/images/team/tutor-1.jpg') }}" alt="SARAH CHEN" class="tutor-avatar">
                             <div class="tutor-info">
-                                <h3 class="tutor-name">Ruvindya</h3>
-                                <div class="tutor-role">Mathematics & STEM Tutor</div>
-            
-                            <div class="tutor-details-grid">
-                                <ul class="tutor-qualifications">
-                                    <li><i class="fas fa-check"></i> Bachelor of Engg (Honours)</li>
-                                    <li><i class="fas fa-check"></i> 5+ years’ experience</li>
-                                    <li><i class="fas fa-check"></i> Mathematics, English & Science</li>
-                                    <li><i class="fas fa-check"></i> Structured learning approach</li>
-                                </ul>
-                                <div>
-                                    <div class="specialises-label">Specialises in:</div>
-                                        <ul class="tutor-specialties">
-                                            <li>Mathematics Foundations</li>
-                                            <li>English & Science</li>
-                                            <li>Concept Reinforcement</li>
-                                            <li>Guided Practice & Problem Solving</li>
-                                        </ul>
-                                    </div>
-                                </div>
+                                No tutors available.
                             </div>
                         </div>
                     </div>
-                </div>
+                @endforelse
             </div>
+        </div>
 
             <!-- Right Column: Testimonial Carousel -->
             <div class="col-12 col-lg-4">

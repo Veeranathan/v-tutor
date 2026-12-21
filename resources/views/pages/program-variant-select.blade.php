@@ -1,6 +1,167 @@
 @extends('layouts.app')
 
-@section('page_title', 'Program Detail')
+@php
+
+$seoTitles = [
+
+    'algebra-foundations' => 'Build Strong Algebra Foundations | V-Tutor',
+    'classifying-living-things' => 'Classify Living Things | V-Tutor',
+    'creative-writing-craft' => 'Creative Writing Techniques and Craft | V-Tutor',
+    'ecosystems-food-webs-and-adaptations' => 'Ecosystems, Food Webs and Adaptations | V-Tutor',
+    'forces-energy-transfer-and-circuits' => 'Forces, Energy Transfer and Circuits | V-Tutor',
+    'fractions-foundations' => 'Learn the Foundations of Fractions | V-Tutor',
+    'fractions-foundations-transition' => 'Fraction Foundations: A Step-by-Step Guide | V-Tutor',
+    'graphing-essentials' => 'Essential Graphing Skills | V-Tutor',
+    'graphing-results-and-interpreting-data' => 'Graph Results and Interpret Data | V-Tutor',
+    'inference-skills' => 'Build Stronger Reading Inference Skills | V-Tutor',
+    'life-cycles-and-habitats' => 'Explore Life Cycles and Habitats | V-Tutor',
+
+    'master-algebra-concepts' => 'Master Core Algebra Concepts | V-Tutor',
+    'master-core-number-skills' => 'Master Core Number Skills | V-Tutor',
+    'master-critical-reading' => 'Master Critical Reading Skills | V-Tutor',
+    'master-fraction-foundations' => 'Master Core Fraction Skills | V-Tutor',
+    'master-fractions-decimals-percentages' => 'Master Fractions, Decimals and Percentages | V-Tutor',
+    'master-fractions-foundations' => 'Build Strong Fraction Foundations | V-Tutor',
+    'master-functions-calculus' => 'Master Functions and Calculus | V-Tutor',
+    'master-naplan-prep-english' => 'Master English Skills for NAPLAN | V-Tutor',
+    'master-naplan-prep-maths' => 'Master Maths Skills for NAPLAN | V-Tutor',
+    'master-number-sense' => 'Master Number Sense | V-Tutor',
+    'master-quadratics-algebra-functions' => 'Master Quadratics, Algebra and Functions | V-Tutor',
+    'master-scientific-thinking' => 'Develop Strong Scientific Thinking Skills | V-Tutor',
+    'master-written-expression' => 'Master Written Expression | V-Tutor',
+
+    'mixtures-and-separation-transition' => 'Understand Mixtures and Separation | V-Tutor',
+
+    'oc-core-test-prep-maths' => 'Opportunity Class Maths Test Preparation | V-Tutor',
+    'oc-core-test-prep-reading' => 'Opportunity Class Reading Test Preparation | V-Tutor',
+    'oc-core-test-prep-thinking' => 'Opportunity Class Thinking Skills Test Preparation | V-Tutor',
+
+    'oc-crash-test-prep-maths' => 'Opportunity Class Maths Test Crash Course | V-Tutor',
+    'oc-crash-test-prep-reading' => 'Opportunity Class Reading Test Crash Course | V-Tutor',
+    'oc-crash-test-prep-thinking' => 'Opportunity Class Thinking Skills Crash Course | V-Tutor',
+
+    'paragraph-writing' => 'How to Write a Clear Paragraph | V-Tutor',
+    'paragraph-writing-transition' => 'Develop Clear, Well-Structured Paragraphs | V-Tutor',
+    'peelteel-paragraphs' => 'Write Strong PEEL and TEEL Paragraphs | V-Tutor',
+    'persuasion-and-modality-transition' => 'Persuasive Writing: Modality and Language | V-Tutor',
+    'persuasive-paragraphs-transition' => 'How to Write Persuasive Paragraphs | V-Tutor',
+
+    'physical-chemical-changes-transition' => 'Understand Physical and Chemical Changes | V-Tutor',
+    'reading-with-evidence-transition' => 'Support Your Reading with Evidence | V-Tutor',
+    'scientific-report-writing' => 'How to Write a Scientific Report | V-Tutor',
+    'states-of-matter-transition' => 'Understand the States of Matter | V-Tutor',
+    'text-features-and-purpose-transition' => 'Understand Text Features and Purpose | V-Tutor',
+    'theme-character-and-setting-analysis' => 'Analyse Theme, Character and Setting | V-Tutor',
+    'using-quotations-and-evidence' => 'Use Quotations and Evidence in Your Writing | V-Tutor',
+    'variables-method-and-risksafety' => 'Variables, Scientific Methods and Lab Safety | V-Tutor',
+    'vocabulary-and-context' => 'Build Vocabulary and Use Context Clues | V-Tutor',
+    'writing-scientific-conclusions' => 'Write Strong Scientific Conclusions | V-Tutor',
+
+];
+$seoDescriptions = [
+
+    'algebra-foundations' => "Explore build strong algebra foundations in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.",
+
+    'classifying-living-things' => 'Explore classify living things in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'creative-writing-craft' => 'Explore creative writing techniques and craft in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'ecosystems-food-webs-and-adaptations' => 'Explore ecosystems, food webs and adaptations in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'forces-energy-transfer-and-circuits' => 'Explore forces, energy transfer and circuits in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'fractions-foundations' => 'Explore learn the foundations of fractions in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'fractions-foundations-transition' => 'Explore fraction foundations: a step-by-step guide in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'graphing-essentials' => 'Explore essential graphing skills in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'graphing-results-and-interpreting-data' => 'Explore graph results and interpret data in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'inference-skills' => 'Explore build stronger reading inference skills in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'life-cycles-and-habitats' => 'Explore explore life cycles and habitats in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-algebra-concepts' => 'Explore master core algebra concepts in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-core-number-skills' => 'Explore master core number skills in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-critical-reading' => 'Explore master critical reading skills in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-fraction-foundations' => 'Explore master core fraction skills in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-fractions-decimals-percentages' => 'Explore master fractions, decimals and percentages in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-fractions-foundations' => 'Explore build strong fraction foundations in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-functions-calculus' => 'Explore master functions and calculus in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-naplan-prep-english' => 'Explore master english skills for naplan in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-naplan-prep-maths' => 'Explore master maths skills for naplan in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-number-sense' => 'Explore master number sense in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-quadratics-algebra-functions' => 'Explore master quadratics, algebra and functions in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-scientific-thinking' => 'Explore develop strong scientific thinking skills in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'master-written-expression' => 'Explore master written expression in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'mixtures-and-separation-transition' => 'Explore understand mixtures and separation in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'oc-core-test-prep-maths' => 'Explore opportunity class maths test preparation in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'oc-core-test-prep-reading' => 'Explore opportunity class reading test preparation in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'oc-core-test-prep-thinking' => 'Explore opportunity class thinking skills test preparation in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'oc-crash-test-prep-maths' => 'Explore opportunity class maths test crash course in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'oc-crash-test-prep-reading' => 'Explore opportunity class reading test crash course in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'oc-crash-test-prep-thinking' => 'Explore opportunity class thinking skills crash course in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'paragraph-writing' => 'Explore how to write a clear paragraph in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'paragraph-writing-transition' => 'Explore develop clear, well-structured paragraphs in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'peelteel-paragraphs' => 'Explore write strong peel and teel paragraphs in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'persuasion-and-modality-transition' => 'Explore persuasive writing: modality and language in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'persuasive-paragraphs-transition' => 'Explore how to write persuasive paragraphs in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'physical-chemical-changes-transition' => 'Explore understand physical and chemical changes in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'reading-with-evidence-transition' => 'Explore support your reading with evidence in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'scientific-report-writing' => 'Explore how to write a scientific report in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'states-of-matter-transition' => 'Explore understand the states of matter in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'text-features-and-purpose-transition' => 'Explore understand text features and purpose in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'theme-character-and-setting-analysis' => 'Explore analyse theme, character and setting in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+    'using-quotations-and-evidence' => 'Explore use quotations and evidence in your writing in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+    'variables-method-and-risksafety' => 'Explore variables, scientific methods and lab safety in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+    'vocabulary-and-context' => 'Explore build vocabulary and use context clues in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+    'writing-scientific-conclusions' => 'Explore write strong scientific conclusions in this V-Tutor learning program. Review the skills covered and decide whether it suits your students learning goals.',
+
+];
+
+$slug = $slug ?? request()->route('slug');
+
+$pageTitle = $seoTitles[$slug] ?? 'Online Learning Programs | V-Tutor';
+$pageDescription = $seoDescriptions[$slug] ?? 'Explore structured online learning programs with V-Tutor and develop essential English, Maths and Science skills.';
+
+
+@endphp
+
+@section('page_title', $pageTitle)
+
+@section('meta_description', $pageDescription)
 
 @section('left_part')
 @include('include.header_menu_part')

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('page_title', 'Program Detail')
+@section('page_title', 'Build English Skills for NAPLAN | V-Tutor')
 
 @section('left_part')
 @include('include.header_menu_part')

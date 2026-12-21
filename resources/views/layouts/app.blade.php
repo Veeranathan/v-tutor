@@ -30,7 +30,7 @@
     <link rel="canonical" href="{{ url()->current() }}">
  
     <!-- Dynamic Title & Description -->
-    <title>@yield('page_title', 'V-Tutor | Online Tutoring in Australia | Qualified Online Tutors')</title>
+    <title>@yield('page_title', 'Become a Tutor with V-Tutor')</title>
     <meta name="description" content="@yield('meta_description', 'Find qualified online tutors across Australia for English, Maths and Science. WWCC-verified and ACARA-aligned tutors for personalised learning.')">
     <meta name="keywords" content="@yield('meta_keywords', 'online tutoring Australia, online tutors Australia, online tutors, qualified tutors Australia, English tutors, Maths tutors, Science tutors, ACARA-aligned tutors, WWCC verified tutors, online tutor, online learning Australia, home tutoring Australia, remote tutoring Australia, online tuition Australia, best online tutors Australia')">
     

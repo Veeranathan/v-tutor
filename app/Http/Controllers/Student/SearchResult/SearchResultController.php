@@ -314,22 +314,24 @@ class SearchResultController extends Controller
                 $baseQuery->whereRaw('1 = 0');
             }
         }
-            if ($request->filled('learning_program')) {
-            $prog = AcademicProgram::where('id', $request->learning_program)
-                ->where('status', 1)
-                ->first();
+    if ($request->filled('learning_program')) {
+        $prog = AcademicProgram::where('id', $request->learning_program)
+            ->where('status', 1)
+            ->first();
             if ($prog) {
-                $baseQuery->whereHas('getTutorShipPlan', function ($q) use ($prog) {
-                    $q->where('status', 'A')
-                    ->where('grade_id', $prog->grade_id)
-                    ->where('branch_id', $prog->branch_id);
-
-                });
+                $baseQuery->whereIn('state', [1, 2, 3])
+                    ->whereHas('getTutorShipPlan', function ($q) use ($prog) {
+                        $q->where('status', 'A')
+                            ->whereHas('getAcademicProgram', function ($program) use ($prog) {
+                                $program->where('status', 1)
+                                    ->where('name', $prog->name);
+                            });
+                    });
             } else {
                 $baseQuery->whereRaw('1 = 0');
             }
-        }
-        
+        }   
+     
 
             if (!empty($availability)) {
                 $baseQuery->whereHas('getMyAvailability', function ($q) use ($availability) {
@@ -468,22 +470,19 @@ class SearchResultController extends Controller
                 ->orWhereHas('getTutorShipPlan.getSubject', function ($subject) use ($search) {
                     $subject->where('subject', 'LIKE', "%{$search}%");
                 })
-                   ->orWhereHas('getTutorShipPlan', function ($query) use ($search) {
+            ->orWhere(function ($programSearch) use ($search) {
+            $programSearch->whereIn('state', [1, 2, 3])
+                ->whereHas('getTutorShipPlan', function ($plan) use ($search) {
 
-    $query->where('status', 'A')
-        ->where(function ($q) use ($search) {
+                    $plan->where('status', 'A')
+                        ->whereHas('getAcademicProgram', function ($program) use ($search) {
 
-            $q->whereHas('getSubject', function ($subject) use ($search) {
-                $subject->where('subject', 'LIKE', "%{$search}%");
-            })
+                    $program->where('status', 1)
+                        ->where('name', 'LIKE', "%{$search}%");
+                });
 
-            ->orWhereHas('getAcademicProgram', function ($program) use ($search) {
-                $program->where('status', 1)
-                    ->where('name', 'LIKE', "%{$search}%");
             });
-
-        });
-    });
+         });
             });
         }
         # Final paginate
@@ -496,11 +495,17 @@ class SearchResultController extends Controller
 
         $gradeNames = Grade::pluck('grade_name', 'id');
         $branchNames = Branch::pluck('branch_name', 'id');
-        $programsByKey = AcademicProgram::where('status', 1)
-            ->get(['name', 'program_type', 'grade_id', 'branch_id'])
-            ->groupBy(function ($program) {
-                return $program->grade_id . '-' . $program->branch_id;
-            });
+       $programsByKey = AcademicProgram::where('status', 1)
+        ->get([
+            'name',
+            'program_type',
+            'grade_id',
+            'branch_id',
+            'state'
+        ])
+    ->groupBy(function ($program) {
+        return $program->grade_id . '-' . $program->branch_id;
+    });
 
         $data['tutors']->getCollection()->transform(function ($tutor) use (
             $plans,
@@ -531,26 +536,37 @@ class SearchResultController extends Controller
                 ->values()
                 ->implode(', ');
 
-        $learningPrograms = $tutorPlans->map(function ($plan) use ($programsByKey) {
-            $key = $plan->grade_id . '-' . $plan->branch_id;
-            return $programsByKey->has($key)
-                ? $programsByKey[$key]->pluck('name')->all()
-                : [];
-
-        })->flatten()->filter()->unique()->take(2)->values()->all();
-            $programTypes = $tutorPlans->map(function ($plan) use ($programsByKey) {
+        $tutorState = strtolower(trim(
+        optional($tutor->getState)->state_name ?? ''
+        ));
+            $learningPrograms = $tutorPlans->flatMap(function ($plan) use (
+                $programsByKey,
+                $tutorState
+            ) {
                 $key = $plan->grade_id . '-' . $plan->branch_id;
-                return $programsByKey->has($key)
-                    ? $programsByKey[$key]->pluck('program_type')->all()
-                    : [];
 
-            })->flatten()->filter()->unique()->values()->implode(', ');
+                if (!$programsByKey->has($key)) {
+                    return [];
+                }
+
+                return $programsByKey[$key]
+                    ->filter(function ($program) use ($tutorState) {
+
+                        return strtolower(trim($program->state ?? '')) === $tutorState;
+
+                    })
+                    ->pluck('name');
+
+            })->filter()
+            ->unique()
+            ->take(4)
+            ->values()
+            ->all();
 
             $tutor->capabilities = optional($tutor->tutorSkillsCapability)->capabilities ?? '';
             $tutor->skills = optional($tutor->tutorSkillsCapability)->skills ?? '';
             $tutor->year_levels = $years;
             $tutor->subjects = $subjects;
-            $tutor->program_type = $programTypes;
             $tutor->learning_programs = $learningPrograms;
 
             return $tutor;

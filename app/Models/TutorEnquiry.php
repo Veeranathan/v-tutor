@@ -53,4 +53,8 @@ class TutorEnquiry extends Model
 {
     return $this->belongsTo(User::class, 'tutor_id');
 }
+public function branch()
+{
+    return $this->belongsTo(Branch::class, 'subject', 'id');
+}
 }

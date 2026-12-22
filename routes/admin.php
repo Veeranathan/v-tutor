@@ -300,6 +300,8 @@ Route::get('/admin/topics-export', [SubjectTopicsController::class, 'exportTopic
 
             Route::get('/tutor-management', [TutorManagementController::class,'index'])->name('manage.tutors');
             Route::get('/tutor-details', [TutorManagementController::class,'indexTutor'])->name('manage.tutors.details');
+            Route::get('/tutor-enquiries',[TutorManagementController::class, 'indexEnquiry'])->name('manage.tutors.enquiries');
+            Route::get('/tutor-enquiries/{id}',[TutorManagementController::class, 'showEnquiry'])->name('tutor.enquiries.show');
             Route::get('/admin/tutor-details/download',[TutorManagementController::class, 'downloadTutorDetails'])->name('tutor.details.download');
             Route::any('/admin-tutor-details', [TutorManagementController::class,'tutorDetails'])->name('list.tutors.details');
             Route::post('/admin-tutor-details/save',[TutorManagementController::class, 'saveAndShow'])->name('admin.tutor.details.save');

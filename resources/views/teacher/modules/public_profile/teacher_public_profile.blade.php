@@ -2552,15 +2552,9 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
                                     <button type="submit" class="enq-submit">Submit Enquiry</button>
                                 </form>
 
-                                @if(auth()->check())
-                                <div class="enq-success">
-                                    &#10004; Your enquiry has been successfully forwarded to the tutor.
-                                </div>
-                                @else
-                                <div class="enq-success">
-                                    &#10004; Kindly verify your email address to forward your enquiry to the tutor.
-                                </div>
-                                @endif
+                                <div class="enq-success" style="display:none;">
+                                        &#10004; <span id="enqSuccessMessage"></span>
+                                    </div>
                             </div>
 
                         </div>
@@ -3064,10 +3058,18 @@ $redDays = [2, 4, 6]; // Tue, Thu, Sat get the red header
             type: 'POST',
             data: form.serialize(),
             dataType: 'json',
-            success: function() {
-                form[0].reset();
-                form.hide();
-                $('#enquiryModal .enq-success').show();
+            success: function(response) {
+
+        if (response.success) {
+
+            form.hide();
+
+            $('#enqSuccessMessage').text(response.message);
+
+            $('#enquiryModal .enq-success').show();
+
+        }
+
             },
             error: function(xhr) {
                 if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {

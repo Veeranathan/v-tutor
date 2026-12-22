@@ -99,7 +99,7 @@ public function send(
 
     return response()->json([
         'success' => true,
-        'message' => 'Your message has been sent.',
+        'message' => 'Your enquiry has been successfully forwarded to the tutor.',
         'reference_id' => $existingEnquiry->reference_id,
     ]);
 }
@@ -174,8 +174,8 @@ public function send(
     return response()->json([
         'success' => true,
         'message' => $isGuest
-            ? 'Verification email sent. Please check your inbox.'
-            : 'Your enquiry has been submitted.',
+            ? 'Kindly verify your email address to forward your enquiry to the tutor.'
+            : 'Your enquiry has been successfully forwarded to the tutor.',
         'reference_id' => $enquiry->reference_id,
     ]);
 }

@@ -207,12 +207,43 @@ if (!$from) {
                     );
                     if ($this->hasAttachments($structure)) {
 
-                      imap_setflag_full(
-                        $inbox,
-                        (string) $uid,
-                        '\\Seen',
-                        ST_UID
-                    );
+                        DB::transaction(function () use (
+                            $enquiry,
+                            $senderType,
+                            $providerId
+                        ) {
+
+                            $message = $enquiry->messages()->create([
+
+                                'sender_type' => $senderType,
+
+                                'direction' => $senderType === 'parent'
+                                    ? 'incoming'
+                                    : 'outgoing',
+
+                                'message_body' => 'Email rejected: Attachments are not allowed.',
+
+                                'provider_message_id' => $providerId,
+
+                                'delivery_status' => 'failed',
+
+                                'validation_status' => 'failed',
+
+                            ]);
+
+                            $enquiry->update([
+                                'last_message_at' => now(),
+                                'status' => 'delivery_failed',
+                            ]);
+
+                        });
+
+                        imap_setflag_full(
+                            $inbox,
+                            (string) $uid,
+                            '\\Seen',
+                            ST_UID
+                        );
 
                         $this->warn(
                             'Attachment detected. Email rejected: ' . $referenceId

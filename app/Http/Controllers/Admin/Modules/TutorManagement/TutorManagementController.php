@@ -1708,15 +1708,32 @@ public function viewTutorLearningPrograms($id)
   public function indexEnquiry(Request $request)
     {
         if (!$request->ajax()) {
-            $stats = [
-                'total' => TutorEnquiry::count(),
-                'open' => TutorEnquiry::where('status', 'open')->count(),
-                'attention' => TutorEnquiry::whereIn('status', [
-                    'blocked',
-                    'delivery_failed'
-                ])->count(),
-            ];
+           $allEnquiries = TutorEnquiry::with('messages')->get();
+          $stats = [
+            'total' => $allEnquiries->count(),
 
+            'open' => $allEnquiries->filter(function ($e) {
+                $lastStatus = $e->messages()
+                    ->orderByDesc('created_at')
+                    ->orderByDesc('id')
+                    ->value('delivery_status');
+
+                return !empty($e->email_verified_at)
+                    && !in_array($lastStatus, ['failed', 'skipped'])
+                    && $e->last_message_at
+                    && $e->last_message_at->gt(now()->subMonth());
+            })->count(),
+
+            'attention' => $allEnquiries->filter(function ($e) {
+                return in_array(
+                    $e->messages()
+                        ->orderByDesc('created_at')
+                        ->orderByDesc('id')
+                        ->value('delivery_status'),
+                    ['failed', 'skipped']
+                );
+            })->count(),
+        ];
             $tutors = User::where([
                 'user_type' => 'T',
                 'draft' => 'N'

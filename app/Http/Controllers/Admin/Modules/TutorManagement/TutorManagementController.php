@@ -1729,7 +1729,7 @@ public function viewTutorLearningPrograms($id)
         $filters = [
                 'q' => trim((string) $request->query('q', '')),
                 'status' => (string) $request->query('status', ''),
-                'days' => (string) $request->query('days', '30'),
+                'days' => (string) $request->query('days', ''),
                 'tutor_id' => (string) $request->query('tutor_id', ''),
 
             ];
@@ -1792,7 +1792,10 @@ public function viewTutorLearningPrograms($id)
         $status = 'delivery_failed';
     }
 
-        elseif ($e->created_at->lte(now()->subMonth())) {
+        elseif (
+            $e->last_message_at &&
+            $e->last_message_at->lte(now()->subMonth())
+        ) {
             $status = 'closed';
         }
 

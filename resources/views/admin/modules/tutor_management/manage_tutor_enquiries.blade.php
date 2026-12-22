@@ -529,10 +529,10 @@ Tutor Enquiries
                             @endforeach
                         </select>
                         <select id="f_days" class="form-control">
+                            <option value="" selected>All Days</option>
                             <option value="7">Last 7 Days</option>
-                            <option value="30" selected>Last 30 Days</option>
+                            <option value="30">Last 30 Days</option>
                             <option value="90">Last 90 Days</option>
-                            <option value="">All Time</option>
                         </select>
                     </div>
                 </div>

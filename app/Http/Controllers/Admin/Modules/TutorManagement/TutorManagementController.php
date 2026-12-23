@@ -30,6 +30,7 @@ use Mail;
 use App\Mail\AdminApproveMail;
 use Validator;
 use App\Models\AcademicProgram;
+use App\Models\TutorEnquiry;
 use App\Models\TutorSkillsCapability;
 use Illuminate\Support\Facades\DB;
 
@@ -1569,7 +1570,7 @@ if ($request->columns[11]['search']['value'] !== null &&
         ]);
     }
 
-  
+
 public function saveAndShow(Request $request)
 {
     $request->validate([
@@ -1704,6 +1705,206 @@ public function viewTutorLearningPrograms($id)
         'availability'
     ));
 }
+  public function indexEnquiry(Request $request)
+    {
+        if (!$request->ajax()) {
+           $allEnquiries = TutorEnquiry::with('messages')->get();
+          $stats = [
+            'total' => $allEnquiries->count(),
+
+            'open' => $allEnquiries->filter(function ($e) {
+                $lastStatus = $e->messages()
+                    ->orderByDesc('created_at')
+                    ->orderByDesc('id')
+                    ->value('delivery_status');
+
+                return !empty($e->email_verified_at)
+                    && !in_array($lastStatus, ['failed', 'skipped'])
+                    && $e->last_message_at
+                    && $e->last_message_at->gt(now()->subMonth());
+            })->count(),
+
+            'attention' => $allEnquiries->filter(function ($e) {
+                return in_array(
+                    $e->messages()
+                        ->orderByDesc('created_at')
+                        ->orderByDesc('id')
+                        ->value('delivery_status'),
+                    ['failed', 'skipped']
+                );
+            })->count(),
+        ];
+            $tutors = User::where([
+                'user_type' => 'T',
+                'draft' => 'N'
+            ])
+            ->whereIn('status', ['AA', 'A'])
+            ->select('id', 'f_name', 'l_name')
+            ->orderBy('f_name', 'asc')
+            ->get();
+
+        $filters = [
+                'q' => trim((string) $request->query('q', '')),
+                'status' => (string) $request->query('status', ''),
+                'days' => (string) $request->query('days', ''),
+                'tutor_id' => (string) $request->query('tutor_id', ''),
+
+            ];
+
+            return view(
+                'admin.modules.tutor_management.manage_tutor_enquiries',
+                compact('stats', 'filters','tutors')
+            );
+        }
+
+    $query = TutorEnquiry::with(['tutor', 'branch']);
+
+    $search = trim((string) $request->input('q'));
+
+    if ($search !== '') {
+        $like = '%' . $search . '%';
+
+        $query->where(function ($w) use ($like) {
+            $w->where('reference_id', 'like', $like)
+                ->orWhere('sender_name', 'like', $like)
+                ->orWhereHas('tutor', function ($t) use ($like) {
+                    $t->whereRaw(
+                        "CONCAT(f_name, ' ', l_name) LIKE ?",
+                        [$like]
+                    );
+                })
+                ->orWhereHas('branch', function ($b) use ($like) {
+                    $b->where('branch_name', 'like', $like);
+                });
+        });
+    }
+
+    if ($request->filled('tutor_id')) {
+        $query->where('tutor_id', $request->input('tutor_id'));
+    }
+
+    if ((int) $request->input('days') > 0) {
+        $query->where(
+            'last_message_at',
+            '>=',
+            now()->subDays((int) $request->input('days'))
+        );
+    }
+
+    $rows = $query->orderByDesc('last_message_at')->get();
+
+    $rows->transform(function ($e) {
+
+        if (empty($e->email_verified_at)) {
+            $status = 'pending_verification';
+        }
+
+    elseif (in_array(
+        $e->messages()
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->value('delivery_status'),
+        ['failed', 'skipped']
+    )) {
+        $status = 'delivery_failed';
+    }
+
+        elseif (
+            $e->last_message_at &&
+            $e->last_message_at->lte(now()->subMonth())
+        ) {
+            $status = 'closed';
+        }
+
+        else {
+            $status = 'open';
+        }
+
+        $e->dynamic_status = $status;
+
+        return $e;
+    });
+
+    if ($request->filled('status')) {
+        $rows = $rows->filter(function ($e) use ($request) {
+            return $e->dynamic_status === $request->input('status');
+        })->values();
+    }
+
+    $filtered = $rows->count();
+
+    $start = max(0, (int) $request->input('start'));
+    $length = min(100, max(1, (int) $request->input('length', 10)));
+
+    $paginatedRows = $rows->slice($start, $length)->values();
+
+    return response()->json([
+        'draw' => (int) $request->input('draw'),
+
+        'recordsTotal' => TutorEnquiry::count(),
+
+        'recordsFiltered' => $filtered,
+
+        'data' => $paginatedRows->map(fn ($e) => [
+            'id' => $e->id,
+            'reference_id' => $e->reference_id,
+
+        'parent' => $e->sender_name ?: '—',
+
+            'tutor' => trim(
+                ($e->tutor->f_name ?? '') . ' ' .
+                ($e->tutor->l_name ?? '')
+            ) ?: '—',
+
+            'subject' => $e->branch->branch_name ?? '—',
+
+            'status' => $e->dynamic_status,
+
+            'last_activity' => $e->last_message_at
+                ? Carbon::parse($e->last_message_at)->format('j M Y, g:i A')
+                : '—',
+        ]),
+    ]);
+
+    }
+
+    public function showEnquiry($id)
+        {
+            $e = TutorEnquiry::with([
+                'tutor',
+                'messages' => fn ($m) => $m->orderBy('created_at')
+                    ->orderBy('id'),
+            ])->findOrFail($id);
+
+            return response()->json([
+                'reference_id' => $e->reference_id,
+                'status'       => $e->status,
+                'parent_name'  => $e->sender_name,
+                'is_guest'     => !$e->parent_user_id,
+
+                'tutor' => trim(
+                    ($e->tutor->f_name ?? '') . ' ' .
+                    ($e->tutor->l_name ?? '')
+                ) ?: '—',
+
+                    'subject' => $e->branch->branch_name ?? '—',
+                'verified' => (bool) $e->email_verified_at,
+
+                'created' => $e->created_at
+                    ? Carbon::parse($e->created_at)->format('j M Y, g:i A')
+                    : '—',
+
+                'messages' => $e->messages->map(fn ($m) => [
+                    'sender_type'     => $m->sender_type,
+                    'body'            => $m->message_body,
+                    'delivery_status' => $m->delivery_status,
+
+                    'time' => $m->created_at
+                        ? Carbon::parse($m->created_at)->format('j M Y, g:i A')
+                        : '—',
+                ]),
+            ]);
+    }
 public function manageTutorShipPlans($id,Request $request){
         try{
             $data['user'] = User::with(['getState'])->where('id',$id)->first();
@@ -1890,6 +2091,7 @@ public function manageTutorShipPlans($id,Request $request){
             return redirect()->back();
         }
     }
+    
     public function addTutorAcademics($id,Request $request){
         try{
             if(@$request->all()){

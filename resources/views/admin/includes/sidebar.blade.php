@@ -83,7 +83,8 @@
                                 Route::is('edit.tutor.experience') ||
 
                                 Route::is('edit.tutor.availablity') ||
-                                Route::is('manage.tutors.details')
+                                Route::is('manage.tutors.details') ||
+                                Route::is('manage.tutors.enquiries')
                             ) active @endif">
 
                             <i class="fas fa-user-tie"></i>
@@ -123,6 +124,14 @@
                                 </a>
                             </li>
 
+                            <li>
+                                <a href="{{ route('manage.tutors.enquiries') }}"
+                                    style="display: block; padding: 10px 15px;"
+                                    class="@if (Route::is('manage.tutors.enquiries')) active @endif">
+                                   <i class="fas fa-comment-dots"></i>
+                                    <span>Tutor Enquires</span>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                     
@@ -347,7 +356,14 @@
                             <span>Tutor Details</span>
                         </a>
                     </li>
-
+              <li>
+                <a href="{{ route('manage.tutors.enquiries') }}"
+                    style="display: block; padding: 10px 15px;"
+                    class="@if (Route::is('manage.tutors.enquiries')) active @endif">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Tutor Enquires</span>
+                        </a>
+                    </li>      
                 </ul>
             </li>
 

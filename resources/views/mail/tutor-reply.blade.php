@@ -4,60 +4,95 @@
 <head>
     <title>Parent Reply - V-Tutor</title>
 </head>
-<body style="font-family:Arial; color:#363839;">
 
-    <div style="max-width:620px; margin:auto; padding:20px;
-                border:1px solid #eee;">
+<body style="margin:0; padding:0; background:#ffffff;">
 
-        <h3>Dear {{ $enquiry->tutor->name ?? 'Tutor' }},</h3>
+    <div style="max-width:640px; margin:0 auto;">
 
-        <p>
-            You have received a new reply from a parent
-            regarding your enquiry through V-Tutor.
-        </p>
+        <div style="max-width:620px; border:1px solid #f0f0f0; margin:0 auto; padding:15px;">
 
-        <div style="background:#f7f7f7; padding:15px;
-                    border:1px solid #e0e0e0;">
+            <h1 style="font-family:Arial; font-size:16px; font-weight:500; margin:5px 0 12px 0; color:#363839;">
+                Dear {{ trim(($enquiry->tutor->f_name ?? '') . ' ' . ($enquiry->tutor->l_name ?? '')) ?: 'Tutor' }},
+            </h1>
 
-            <p>
-                <strong>Reference ID:</strong>
-                {{ $enquiry->reference_id }}
+            <div style="display:block; overflow:hidden; width:100%; margin:5px 0 10px 0;">
+
+                <p style="font-family:Arial; font-size:14px; font-weight:500; text-align:left; padding:4px; color:#363839;">
+                    You have received a new reply from a parent regarding your enquiry through V-Tutor.
+                </p>
+
+                <p style="font-family:Arial; font-size:14px; font-weight:500; text-align:left; padding:4px; color:#363839;">
+                    Please find the parent's response below.
+                </p>
+
+            </div>
+
+            <div style="background:#f7f7f7; border:1px solid #e0e0e0; padding:15px; margin:15px 0;">
+
+                <h3 style="font-family:Arial; font-size:15px; font-weight:600; color:#d73c5e; margin:0 0 15px 0;">
+                    Enquiry Details
+                </h3>
+
+                <p style="font-family:Arial; font-size:14px; color:#363839; margin:8px 0;">
+                    <strong>Reference ID:</strong>
+                    {{ $enquiry->reference_id }}
+                </p>
+
+                <p style="font-family:Arial; font-size:14px; color:#363839; margin:8px 0;">
+                    <strong>Parent:</strong>
+                    {{ $enquiry->sender_name }}
+                </p>
+
+                <p style="font-family:Arial; font-size:14px; color:#363839; margin:8px 0;">
+                    <strong>Subject:</strong>
+                    {{ $subjectName }}
+                </p>
+
+            </div>
+
+            <div style="margin:15px 0;">
+
+                <h3 style="font-family:Arial; font-size:15px; font-weight:600; color:#363839; margin:0 0 10px 0;">
+                    Parent's Reply
+                </h3>
+
+                <div style="background:#ffffff; border:1px solid #e0e0e0; border-left:4px solid #d73c5e; padding:15px;">
+
+                    <p style="font-family:Arial; font-size:14px; line-height:1.7; color:#363839; margin:0;">
+                        {!! nl2br(e($messageBody)) !!}
+                    </p>
+
+                </div>
+
+            </div>
+            <div style="background:#f7f7f7; border:1px solid #e0e0e0; padding:12px; margin:15px 0;">
+
+                <p style="font-family:Arial; font-size:14px; margin:0; color:#363839; line-height:1.6;">
+                    <strong>Important:</strong> You can continue the conversation by replying directly to this email. Your reply will be sent to the parent.
+                </p>
+
+            </div>
+
+            <p style="font-family:Arial; font-size:14px; font-weight:500; color:#363839; margin:15px 0 10px 0;">
+                Kind Regards,
             </p>
 
-            <p>
-                <strong>Parent:</strong>
-                {{ $enquiry->sender_name }}
+            <p style="font-family:Arial; font-size:14px; font-weight:500; color:#363839; margin:0 0 10px 0;">
+                V-Tutor Messaging Team
             </p>
 
-            <p>
-                <strong>Subject:</strong>
-                {{ $subjectName }}
-            </p>
-
-        </div>
-
-        <h3>Parent's Reply</h3>
-
-        <div style="border:1px solid #ddd;
-                    border-left:4px solid #d73c5e;
-                    padding:15px;">
-
-            {!! nl2br(e($messageBody)) !!}
-
-        </div>
-
-        <p>
-            You can reply directly to this email
-            to continue the conversation with the parent.
-        </p>
-
-        <p>Kind Regards,<br>V-Tutor Messaging Team</p>
-
-      <p style="font-family:Arial; font-size:14px; color:#363839; margin:0 0 10px 0;">
+            <p style="font-family:Arial; font-size:14px; color:#363839; margin:0 0 10px 0;">
                 <a href="{{ url('/') }}" style="color:#d73c5e; text-decoration:none;">
                     {{ url('/') }}
                 </a>
             </p>
+
+            <p style="font-family:Arial; font-size:13px; font-style:italic; line-height:1.5; color:#666;">
+                This email and its contents are confidential and intended only for the named recipient. If you received this message in error, please notify us immediately and delete it. Any unauthorized use, disclosure, or distribution is prohibited.
+            </p>
+
+        </div>
+
     </div>
 
 </body>
